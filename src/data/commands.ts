@@ -622,5 +622,71 @@ export const commands: CommandCategory[] = [
         ]
       }
     ]
+  },
+  {
+    "category": "Commandes additionnelles",
+    "commands": [
+      {
+        "search": "add composant controller entity repository service page migration middleware filter component hook route test",
+        "syntax": "add <type> <name> [--output] [--dry-run] [--list]",
+        "description": "Génère un composant individuel dans le projet courant. Le type et le code produit dépendent du langage détecté (.NET, Node, Python, Go, Rust).",
+        "badge": "génération",
+        "options": [
+          { "flag": "type", "desc": "Type de composant (controller, entity, repository, service, page, migration, middleware, filter, component, hook, route, test…)" },
+          { "flag": "name", "desc": "Nom du composant" },
+          { "flag": "--output", "desc": "Dossier de sortie" },
+          { "flag": "--dry-run", "desc": "Prévisualisation sans générer" },
+          { "flag": "--list", "desc": "Liste les types disponibles pour le projet détecté" }
+        ],
+        "examples": [
+          "scaffold add controller Users",
+          "scaffold add component Button --list"
+        ]
+      },
+      {
+        "search": "ci integration continue github gitlab jenkins pipeline workflow",
+        "syntax": "ci [--provider] [--language] [--output]",
+        "description": "Génère des fichiers CI/CD (GitHub Actions, GitLab CI, Jenkins).",
+        "badge": "intégration",
+        "options": [
+          { "flag": "--provider", "desc": "Fournisseur CI (github, gitlab, jenkins)" },
+          { "flag": "--language", "desc": "Langage du projet (auto-détecté si omis)" },
+          { "flag": "--output", "desc": "Dossier de sortie" }
+        ],
+        "examples": [
+          "scaffold ci --provider github",
+          "scaffold ci --provider gitlab --language python"
+        ]
+      },
+      {
+        "search": "data base donnees export import reset get set sections status json chiffre",
+        "syntax": "data <status|export|import|reset|sections|get|set>",
+        "description": "Gère la base de données locale chiffrée (AES-256) : export, import, lecture et écriture de valeurs.",
+        "badge": "configuration",
+        "options": [
+          { "flag": "status", "desc": "Affiche l'état de la base" },
+          { "flag": "export", "desc": "Exporte la base en JSON lisible" },
+          { "flag": "import", "desc": "Importe une base depuis un JSON" },
+          { "flag": "reset", "desc": "Réinitialise la base (supprime toutes les données)" },
+          { "flag": "sections", "desc": "Liste les sections disponibles" },
+          { "flag": "get <section> <key>", "desc": "Lit une valeur" },
+          { "flag": "set <section> <key> <value>", "desc": "Écrit une valeur" }
+        ],
+        "examples": [
+          "scaffold data export backup.json",
+          "scaffold data import backup.json"
+        ]
+      },
+      {
+        "search": "tui interface terminal interactif plein ecran",
+        "syntax": "tui",
+        "description": "Ouvre l'interface terminal interactive (Terminal.Gui) : thème clair/sombre, menu F1–F9, assistant IA intégré.",
+        "badge": "interface",
+        "options": [],
+        "examples": [
+          "scaffold tui"
+        ]
+      }
+    ]
   }
 ]
