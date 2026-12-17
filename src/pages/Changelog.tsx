@@ -4,6 +4,27 @@ export default function Changelog() {
       <h1>Changelog</h1>
 
       <article>
+        <h2>v2.6.0</h2>
+        <p><em>18 décembre 2026</em></p>
+        <p>Auto-update à distance, architecture microservices, génération de documentation, analyseur d'architecture, plugins multi-langages, templates d'équipe, assistant IA contextualisé, desktop Tauri, sync docs ↔ CLI.</p>
+        <ul>
+          <li>Mise à jour automatique à distance (téléchargement en arrière-plan, application au prochain lancement, rollback si corrompu)</li>
+          <li>Commande <code>microservices</code> — architecture microservices avec gateway, broker et contrats partagés</li>
+          <li>Commande <code>docs</code> — génération de documentation (API, OpenAPI, README, wiki)</li>
+          <li>Commande <code>project architecture</code> — analyseur d'architecture avec recommandations</li>
+          <li><code>plugin create --language</code> — plugins en shell, Python, Node.js ou C#</li>
+          <li><code>registry share / sync</code> — partage de templates entre équipes</li>
+          <li><code>template outdated</code> — détection des templates obsolètes</li>
+          <li><code>vscode publish</code> — publication d'extensions sur le marketplace</li>
+          <li><code>completion --contextual</code> — auto-complétion avec suggestions dynamiques</li>
+          <li>Assistant IA contextualisé par le code existant</li>
+          <li>Scaffold desktop Tauri (interface graphique)</li>
+          <li>Sync automatique docs ↔ CLI via <code>scaffold commands --json</code></li>
+          <li>Refonte totale du site de documentation (design docs-first, recherche ⌘K, copie de code)</li>
+        </ul>
+      </article>
+
+      <article>
         <h2>v2.5.0</h2>
         <p><em>9 novembre 2026</em></p>
         <p>TUI amélioré (bordures arrondies, icônes), documentation complète, open source.</p>
