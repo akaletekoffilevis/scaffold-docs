@@ -29,6 +29,49 @@ const categoryMap = {
   desktop: 'Utilitaires', commands: 'Utilitaires',
 };
 
+function genExamples(e) {
+  const p = e.path;
+  const ex = [`scaffold ${p}`];
+  // Add a second example with common flags if present
+  const hasName = e.parameters.some(x => x.token === '--name');
+  const hasOutput = e.parameters.some(x => x.token === '--output');
+  if (hasName && hasOutput) ex.push(`scaffold ${p} --name=mon-projet --output=./out`);
+  else if (hasName) ex.push(`scaffold ${p} --name=mon-projet`);
+  // Specific known examples
+  const known = {
+    'new': ['scaffold new', 'scaffold new --template webapi --name=mon-api --db postgresql --docker'],
+    'new --template': null,
+    'stack': ['scaffold stack --name mon-app --frontend react --backend webapi --db postgres'],
+    'microservices': ['scaffold microservices --name ms-app --services users,orders,payments --gateway yarp --broker rabbitmq'],
+    'docs': ['scaffold docs api', 'scaffold docs openapi'],
+    'project architecture': ['scaffold project architecture'],
+    'template outdated': ['scaffold template outdated'],
+    'vscode publish': ['scaffold vscode publish --package-only', 'scaffold vscode publish --token <PAT>'],
+    'completion': ['scaffold completion bash', 'scaffold completion powershell --contextual'],
+    'registry share': ['scaffold registry share', 'scaffold registry sync'],
+    'ai ask': ['scaffold ai ask "Comment ajouter JWT ?"'],
+    'suggest': ['scaffold suggest "api rest en python"'],
+    'explain': ['scaffold explain "dependency injection"'],
+    'fix': ['scaffold fix "CS1061: does not contain a definition"'],
+    'docker': ['scaffold docker --type api', 'scaffold docker --type full'],
+    'deploy': ['scaffold deploy --target vercel --prod'],
+    'ci': ['scaffold ci --provider github --language dotnet'],
+    'github': ['scaffold github actions --language dotnet'],
+    'env': ['scaffold env --type api'],
+    'init': ['scaffold init'],
+    'migrate': ['scaffold migrate webapi blazor --path=./mon-projet'],
+    'compare': ['scaffold compare vite next'],
+    'search': ['scaffold search "react"'],
+    'config': ['scaffold config set provider openai', 'scaffold config set apiKey sk-xxxxx'],
+    'template from-dir': ['scaffold template from-dir ./mon-projet --name mon-template'],
+    'plugin create': ['scaffold plugin create mon-plugin --language python'],
+    'license': ['scaffold license mit'],
+    'completion': ['scaffold completion bash'],
+  };
+  if (known[p]) return known[p];
+  return ex;
+}
+
 const groups = new Map();
 for (const e of raw) {
   const head = e.path.split(' ')[0];
@@ -47,7 +90,7 @@ for (const [category, entries] of groups) {
       description: e.description || '',
       badge: category.toLowerCase().replace(/[^a-z]/g, '').slice(0, 12) || 'cmd',
       options: e.parameters.map(p => ({ flag: p.token, desc: p.description || '' })),
-      examples: [`scaffold ${e.path}`],
+      examples: genExamples(e),
     })),
   });
 }

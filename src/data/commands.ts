@@ -57,7 +57,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold ci"
+          "scaffold ci --provider github --language dotnet"
         ]
       },
       {
@@ -203,7 +203,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold ai ask"
+          "scaffold ai ask \"Comment ajouter JWT ?\""
         ]
       },
       {
@@ -312,7 +312,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold completion"
+          "scaffold completion bash"
         ]
       },
       {
@@ -332,7 +332,8 @@ export const commands: CommandCategory[] = [
         "badge": "utilitaires",
         "options": [],
         "examples": [
-          "scaffold docs"
+          "scaffold docs api",
+          "scaffold docs openapi"
         ]
       },
       {
@@ -399,7 +400,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold license"
+          "scaffold license mit"
         ]
       },
       {
@@ -486,7 +487,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold compare"
+          "scaffold compare vite next"
         ]
       },
       {
@@ -509,7 +510,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold migrate"
+          "scaffold migrate webapi blazor --path=./mon-projet"
         ]
       },
       {
@@ -594,7 +595,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold registry share"
+          "scaffold registry share",
+          "scaffold registry sync"
         ]
       },
       {
@@ -640,7 +642,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold search"
+          "scaffold search \"react\""
         ]
       },
       {
@@ -703,7 +705,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold template from-dir"
+          "scaffold template from-dir ./mon-projet --name mon-template"
         ]
       },
       {
@@ -778,7 +780,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold template publish"
+          "scaffold template publish",
+          "scaffold template publish --name=mon-projet"
         ]
       },
       {
@@ -948,7 +951,8 @@ export const commands: CommandCategory[] = [
         "badge": "configuratio",
         "options": [],
         "examples": [
-          "scaffold config"
+          "scaffold config set provider openai",
+          "scaffold config set apiKey sk-xxxxx"
         ]
       },
       {
@@ -1131,7 +1135,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold deploy"
+          "scaffold deploy --target vercel --prod"
         ]
       },
       {
@@ -1150,7 +1154,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold docker"
+          "scaffold docker --type api",
+          "scaffold docker --type full"
         ]
       },
       {
@@ -1169,7 +1174,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold env"
+          "scaffold env --type api"
         ]
       },
       {
@@ -1179,7 +1184,7 @@ export const commands: CommandCategory[] = [
         "badge": "devopsdploie",
         "options": [],
         "examples": [
-          "scaffold github"
+          "scaffold github actions --language dotnet"
         ]
       },
       {
@@ -1273,7 +1278,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold explain"
+          "scaffold explain \"dependency injection\""
         ]
       },
       {
@@ -1288,7 +1293,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold fix"
+          "scaffold fix \"CS1061: does not contain a definition\""
         ]
       },
       {
@@ -1303,7 +1308,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold suggest"
+          "scaffold suggest \"api rest en python\""
         ]
       }
     ]
@@ -1331,7 +1336,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold generate"
+          "scaffold generate",
+          "scaffold generate --name=mon-projet"
         ]
       },
       {
@@ -1362,7 +1368,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold microservices"
+          "scaffold microservices --name ms-app --services users,orders,payments --gateway yarp --broker rabbitmq"
         ]
       },
       {
@@ -1441,7 +1447,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold new"
+          "scaffold new",
+          "scaffold new --template webapi --name=mon-api --db postgresql --docker"
         ]
       },
       {
@@ -1472,7 +1479,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold stack"
+          "scaffold stack --name mon-app --frontend react --backend webapi --db postgres"
         ]
       },
       {
@@ -1583,7 +1590,7 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold plugin create"
+          "scaffold plugin create mon-plugin --language python"
         ]
       },
       {
@@ -1696,7 +1703,8 @@ export const commands: CommandCategory[] = [
           }
         ],
         "examples": [
-          "scaffold vscode publish"
+          "scaffold vscode publish --package-only",
+          "scaffold vscode publish --token <PAT>"
         ]
       },
       {
