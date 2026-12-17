@@ -13,6 +13,7 @@ import Registry from './pages/docs/Registry'
 import AI from './pages/docs/AI'
 import Plugins from './pages/docs/Plugins'
 import Publishing from './pages/docs/Publishing'
+import Distribution from './pages/docs/Distribution'
 import FAQ from './pages/docs/FAQ'
 import Changelog from './pages/Changelog'
 import Roadmap from './pages/Roadmap'
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="/docs/ai" element={<AI />} />
         <Route path="/docs/plugins" element={<Plugins />} />
         <Route path="/docs/publishing" element={<Publishing />} />
+        <Route path="/docs/distribution" element={<Distribution />} />
         <Route path="/docs/faq" element={<FAQ />} />
       </Route>
     </Routes>

@@ -15,6 +15,7 @@ export default function DocsIndex() {
     { to: '/docs/ai', title: 'Intelligence Artificielle', desc: 'OpenAI, Claude, Gemini, Grok, Mistral, DeepSeek, Llama', icon: Brain },
     { to: '/docs/plugins', title: 'Plugins', desc: 'Étendez Scaffolder avec des plugins multi-langages', icon: Plug },
     { to: '/docs/publishing', title: 'Publication', desc: 'Marketplace VS Code, registry, store et équipe', icon: Upload },
+    { to: '/docs/distribution', title: 'Distribution', desc: 'Publication du site, release CLI, auto-update, sync', icon: Globe },
     { to: '/docs/faq', title: 'FAQ', desc: 'Réponses aux questions fréquentes', icon: HelpCircle },
   ]
 
