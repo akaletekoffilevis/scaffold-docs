@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { Terminal, Zap, Shield, Globe, Cpu, Layers, ArrowRight, Download, ExternalLink } from 'lucide-react'
+import { ArrowRight, Download, ExternalLink, Terminal, Zap, Shield, Globe, Cpu, Layers } from 'lucide-react'
 
 const features = [
   { icon: Terminal, title: '107 commandes', desc: 'Tout le cycle de vie : new, build, test, deploy, docker, ci, ai…' },
@@ -7,7 +7,7 @@ const features = [
   { icon: Zap, title: 'AOT natif', desc: 'Binaire unique ~17 MB, aucun runtime requis' },
   { icon: Shield, title: 'Sécurisé', desc: 'Config chiffrée AES-GCM, vérification SHA-256, anti-injection' },
   { icon: Cpu, title: 'IA intégrée', desc: 'OpenAI, Claude, Gemini, Grok, Mistral, DeepSeek, Llama' },
-  { icon: Globe, title: 'Multi-plateforme', desc: 'Linux, macOS, Windows - 8 architectures' },
+  { icon: Globe, title: 'Multi-plateforme', desc: 'Linux, macOS, Windows — 8 architectures' },
 ]
 
 const stats = [
@@ -32,32 +32,28 @@ const GH = 'https://github.com/akaletekoffilevis/Scaffolder-CLI/releases/latest/
 export default function Landing() {
   return (
     <div className="landing-page">
-      {/* Hero */}
       <section className="hero">
-        <div className="hero-blob hero-blob-1" />
-        <div className="hero-blob hero-blob-2" />
-        <div className="hero-blob hero-blob-3" />
         <div className="hero-content">
           <div className="hero-badge">
             <span className="dot" /> v2.6.0 &middot; .NET 10 &middot; AOT natif
           </div>
           <h1>
-            Génère, build, déploie.<br />
+            Le CLI universel.<br />
             <span className="gradient">De la commande au projet.</span>
           </h1>
           <p className="lead">
-            Scaffolder est le CLI universel qui génère des projets prêts à coder dans
-            15 écosystèmes. 107 commandes, interface terminal et web incluses, mise à jour automatique.
+            Scaffolder génère des projets prêts à coder dans 15 écosystèmes.
+            107 commandes, interface terminal et web, mise à jour automatique.
           </p>
           <div className="hero-actions">
             <Link to="/docs/getting-started" className="btn btn-primary">
-              Commencer <ArrowRight size={16} />
+              Commencer <ArrowRight size={14} />
             </Link>
             <Link to="/docs/installation" className="btn btn-ghost">
               Installer
             </Link>
             <a href="https://github.com/akaletekoffilevis/Scaffolder-CLI" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              <ExternalLink size={16} /> GitHub
+              <ExternalLink size={14} /> GitHub
             </a>
           </div>
           <div className="hero-stats">
@@ -71,7 +67,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Features */}
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -84,7 +79,7 @@ export default function Landing() {
               const Icon = f.icon
               return (
                 <div className="card" key={f.title}>
-                  <div className="card-icon"><Icon size={20} /></div>
+                  <div className="card-icon"><Icon size={18} /></div>
                   <h3>{f.title}</h3>
                   <p>{f.desc}</p>
                 </div>
@@ -94,7 +89,6 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Install */}
       <section className="section section-alt">
         <div className="container">
           <div className="section-head">
@@ -102,16 +96,15 @@ export default function Landing() {
             <h2>Une commande, c'est tout</h2>
             <p>Binaire AOT natif, aucun runtime requis. Mise à jour automatique.</p>
           </div>
-          <div style={{ background: 'var(--code-bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '20px 24px', fontFamily: 'var(--font-mono)', fontSize: '.95rem', color: 'var(--accent-2)', textAlign: 'center', marginBottom: 16 }}>
+          <div style={{ background: 'var(--code-bg)', border: '1px solid var(--border)', borderRadius: 'var(--radius)', padding: '14px 18px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-2)', textAlign: 'center', marginBottom: 12 }}>
             curl -fsSL https://github.com/akaletekoffilevis/Scaffolder-CLI/releases/latest/download/install.sh | bash
           </div>
-          <p style={{ textAlign: 'center', color: 'var(--text-3)', fontSize: '.85rem' }}>
+          <p style={{ textAlign: 'center', color: 'var(--text-3)', fontSize: '0.8rem' }}>
             Ou via <Link to="/docs/installation">téléchargement direct</Link> &mdash; 8 plateformes
           </p>
         </div>
       </section>
 
-      {/* Download grid */}
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -120,16 +113,15 @@ export default function Landing() {
           </div>
           <div className="grid grid-4">
             {downloads.map(d => (
-              <a key={d.file} href={`${GH}/${d.file}`} className="card" style={{ display: 'flex', alignItems: 'center', gap: 10, padding: 16 }} download>
-                <Download size={16} style={{ color: 'var(--accent)' }} />
-                <span style={{ fontWeight: 500 }}>{d.label}</span>
+              <a key={d.file} href={`${GH}/${d.file}`} className="card" style={{ display: 'flex', alignItems: 'center', gap: 8, padding: 12, textDecoration: 'none', color: 'inherit' }} download>
+                <Download size={14} style={{ color: 'var(--text-2)' }} />
+                <span style={{ fontWeight: 500, fontSize: '0.85rem' }}>{d.label}</span>
               </a>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Quickstart */}
       <section className="section section-alt">
         <div className="container">
           <div className="section-head">
@@ -143,26 +135,25 @@ export default function Landing() {
               { n: '3', t: 'Lancer', c: 'cd mon-api && dotnet run' },
             ].map(s => (
               <div className="card" key={s.n}>
-                <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'var(--accent-gradient)', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, marginBottom: 14 }}>{s.n}</div>
+                <div style={{ width: 24, height: 24, borderRadius: '50%', background: 'var(--text)', color: 'var(--bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, marginBottom: 8, fontSize: '0.75rem' }}>{s.n}</div>
                 <h3>{s.t}</h3>
-                <code style={{ display: 'block', marginTop: 8, fontSize: '.85rem' }}>{s.c}</code>
+                <code style={{ display: 'block', marginTop: 6, fontSize: '0.78rem' }}>{s.c}</code>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA */}
       <section className="section" style={{ textAlign: 'center' }}>
         <div className="container">
-          <h2 style={{ fontSize: 'clamp(1.8rem, 3vw, 2.4rem)', fontWeight: 800, marginBottom: 16 }}>Prêt à commencer ?</h2>
-          <p style={{ color: 'var(--text-2)', marginBottom: 32, fontSize: '1.05rem' }}>Rejoignez les développeurs qui utilisent Scaffolder.</p>
+          <h2 style={{ fontSize: '1.6rem', fontWeight: 700, marginBottom: 12 }}>Prêt à commencer ?</h2>
+          <p style={{ color: 'var(--text-2)', marginBottom: 24, fontSize: '0.95rem' }}>Rejoignez les développeurs qui utilisent Scaffolder.</p>
           <div className="hero-actions">
             <Link to="/docs/getting-started" className="btn btn-primary">
-              Documentation <ArrowRight size={16} />
+              Documentation <ArrowRight size={14} />
             </Link>
             <a href="https://github.com/akaletekoffilevis/Scaffolder-CLI" target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
-              <ExternalLink size={16} /> GitHub
+              <ExternalLink size={14} /> GitHub
             </a>
           </div>
         </div>
