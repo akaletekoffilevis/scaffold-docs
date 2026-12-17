@@ -5,6 +5,32 @@ import Footer from './Footer'
 import Sidebar from './Sidebar'
 import ScrollToTop from './ScrollToTop'
 
+function useCodeCopy() {
+  useEffect(() => {
+    const attach = () => {
+      document.querySelectorAll('pre').forEach(pre => {
+        if (pre.querySelector('.code-copy')) return
+        const btn = document.createElement('button')
+        btn.className = 'code-copy'
+        btn.textContent = 'Copier'
+        btn.addEventListener('click', () => {
+          const code = pre.querySelector('code')?.textContent || pre.textContent || ''
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copié ✓'
+            setTimeout(() => { btn.textContent = 'Copier' }, 1500)
+          })
+        })
+        pre.classList.add('code-block')
+        pre.appendChild(btn)
+      })
+    }
+    attach()
+    const obs = new MutationObserver(attach)
+    obs.observe(document.body, { childList: true, subtree: true })
+    return () => obs.disconnect()
+  }, [])
+}
+
 function ScrollProgress() {
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -28,6 +54,7 @@ function useEscape(handler: () => void) {
 }
 
 export default function Layout() {
+  useCodeCopy()
   return (
     <div className="layout">
       <ScrollProgress />
@@ -42,6 +69,7 @@ export default function Layout() {
 }
 
 export function DocsLayout() {
+  useCodeCopy()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const loc = useLocation()
 

@@ -1,510 +1,175 @@
-export interface CommandOption {
-  flag: string;
-  desc: string;
-}
-
-export interface CommandEntry {
-  search: string;
-  syntax: string;
-  description: string;
-  badge: string;
-  options: CommandOption[];
-  examples: string[];
-}
-
-export interface CommandCategory {
-  category: string;
-  commands: CommandEntry[];
-}
-
+// Auto-généré par scripts/gen-commands.mjs — ne pas éditer à la main.
+export interface CommandOption { flag: string; desc: string; }
+export interface CommandEntry { search: string; syntax: string; description: string; badge: string; options: CommandOption[]; examples: string[]; }
+export interface CommandCategory { category: string; commands: CommandEntry[]; }
 export const commands: CommandCategory[] = [
   {
-    "category": "Génération de projets",
+    "category": "Commandes additionnelles",
     "commands": [
       {
-        "search": "new cree projet template hello dotnet npm cargo go python flutter laravel rails gradle swift zig mix cabal",
-        "syntax": "new [--template] [--name] [--language] [--output] [--dry-run] [--silent] [--no-git] [--fav] [--verbose]",
-        "description": "Crée un nouveau projet à partir d'un template. Si aucun argument n'est fourni, affiche un assistant interactif en plusieurs étapes (nom, type, variante, langage, résumé + confirmation) avec barre de progression et spinner de génération.",
-        "badge": "génération",
+        "search": "add Genere un composant individuel dans le projet courant",
+        "syntax": "add <type> <name> --output --dry-run --list",
+        "description": "Genere un composant individuel dans le projet courant",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "[type]", "desc": "Type de projet (optionnel si mode interactif)" },
-          { "flag": "--template", "desc": "Template à utiliser (hello, dotnet, npm, cargo, go, python, flutter, laravel, rails, gradle, swift, zig, mix, cabal, ou un template du registry)" },
-          { "flag": "--name", "desc": "Nom du projet (défaut : mon-projet)" },
-          { "flag": "--language", "desc": "Langage pour le template hello (python, javascript, typescript, c#, rust, go, ruby, php, dart, swift, kotlin, java, zig)" },
-          { "flag": "--output", "desc": "Dossier de sortie" },
-          { "flag": "--dry-run", "desc": "Prévisualisation sans générer de fichiers" },
-          { "flag": "--silent", "desc": "Mode silencieux (pour CI)" },
-          { "flag": "--no-git", "desc": "Ne pas initialiser Git" },
-          { "flag": "--fav", "desc": "Utilise le template favori (configuré avec scaffold config set fav ...)" },
-          { "flag": "--verbose", "desc": "Mode verbeux (logs détaillés)" }
+          {
+            "flag": "<type>",
+            "desc": "Type de composant (voir --list pour la liste selon le projet)"
+          },
+          {
+            "flag": "<name>",
+            "desc": "Nom du composant"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier cible (defaut: detection auto)"
+          },
+          {
+            "flag": "--dry-run",
+            "desc": "Previsualisation sans generer"
+          },
+          {
+            "flag": "--list",
+            "desc": "Liste les types de composants supportes pour ce projet"
+          }
         ],
         "examples": [
-          "scaffold new --template=webapi --name=mon-api",
-          "scaffold new --template=vite --name=frontend --dry-run",
-          "scaffold new hello --language=rust --name=hello-rust",
-          "scaffold new",
-          "scaffold new webapi+react --name=full-app",
-          "scaffold new vite+python+postgres --name=stack"
+          "scaffold add"
         ]
       },
       {
-        "search": "stack fullstack frontend backend database db vite dotnet postgres mysql redis nginx docker compose",
-        "syntax": "stack <type> [--name] [--output]",
-        "description": "Génère un projet fullstack complet avec frontend, backend et base de données.",
-        "badge": "génération",
+        "search": "ci Genere des fichiers CI/CD (GitHub Actions, GitLab CI, Jenkins)",
+        "syntax": "ci --provider --language --output",
+        "description": "Genere des fichiers CI/CD (GitHub Actions, GitLab CI, Jenkins)",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "type", "desc": "Type de stack : vite-dotnet, next-dotnet, react-go, vue-dotnet" },
-          { "flag": "--name", "desc": "Nom du projet" },
-          { "flag": "--output", "desc": "Dossier de sortie" }
+          {
+            "flag": "--provider",
+            "desc": "Fournisseur CI (github, gitlab, jenkins)"
+          },
+          {
+            "flag": "--language",
+            "desc": "Langage du projet (auto-detecte si omis)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          }
         ],
         "examples": [
-          "scaffold stack vite-dotnet --name=ecommerce",
-          "scaffold stack next-dotnet --name=dashboard"
+          "scaffold ci"
         ]
       },
       {
-        "search": "generate ia ai template custom description creer personnalise",
-        "syntax": "generate <description> [--name] [--output]",
-        "description": "Crée un template personnalisé via IA à partir d'une description en langage naturel.",
-        "badge": "ia",
+        "search": "data Gere la base de donnees chiffree locale",
+        "syntax": "data",
+        "description": "Gere la base de donnees chiffree locale",
+        "badge": "commandesadd",
+        "options": [],
+        "examples": [
+          "scaffold data"
+        ]
+      },
+      {
+        "search": "data export Exporte la base en JSON lisible",
+        "syntax": "data export <file>",
+        "description": "Exporte la base en JSON lisible",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "description", "desc": "Description en français ou anglais du template souhaité" },
-          { "flag": "--name", "desc": "Nom du template" },
-          { "flag": "--output", "desc": "Dossier de sortie" }
+          {
+            "flag": "<file>",
+            "desc": ""
+          }
         ],
         "examples": [
-          "scaffold generate \"api rest avec node et postgres\" --name=node-api",
-          "scaffold generate \"blog avec react tailwind et CMS\""
+          "scaffold data export"
         ]
       },
       {
-        "search": "template from-dir list info gerer depuis dossier existant reverse scaffold",
-        "syntax": "template [from-dir|list|info] [options]",
-        "description": "Gère les templates de projet : création depuis un dossier existant, liste, consultation.",
-        "badge": "génération",
+        "search": "data get Lit une valeur de la base",
+        "syntax": "data get <section> <key>",
+        "description": "Lit une valeur de la base",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "from-dir [path] --name", "desc": "Crée un template depuis un dossier existant (reverse scaffold). Détecte automatiquement le type de projet (.NET, Node.js, Rust, Go) et les tags." },
-          { "flag": "list", "desc": "Liste tous les templates disponibles" },
-          { "flag": "info <name>", "desc": "Affiche les détails d'un template" }
+          {
+            "flag": "<section>",
+            "desc": ""
+          },
+          {
+            "flag": "<key>",
+            "desc": ""
+          }
         ],
         "examples": [
-          "scaffold template from-dir ./mon-projet --name=mon-template",
-          "scaffold template list",
-          "scaffold template info mon-template"
+          "scaffold data get"
         ]
       },
       {
-        "search": "workspace monorepo multi-projets init add list npm workspaces sln cargo",
-        "syntax": "workspace [init|add|list] [options]",
-        "description": "Crée et gère des workspaces multi-projets (monorepo). Supporte npm workspaces, solutions .NET, et Cargo workspaces.",
-        "badge": "projet",
+        "search": "data import Importe une base depuis un JSON",
+        "syntax": "data import <file>",
+        "description": "Importe une base depuis un JSON",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "init <name> --projects --manager", "desc": "Initialise un workspace monorepo avec un gestionnaire de paquets. --projects accepte une liste séparée par des virgules (ex: frontend+vite,backend+webapi). --manager : npm, dotnet, cargo." },
-          { "flag": "add <name> <template>", "desc": "Ajoute un sous-projet au workspace existant" },
-          { "flag": "list", "desc": "Liste les sous-projets du workspace" }
+          {
+            "flag": "<file>",
+            "desc": "Fichier JSON a importer"
+          }
         ],
         "examples": [
-          "scaffold workspace init monorepo --projects=frontend+vite,backend+webapi,admin+react",
-          "cd monorepo && scaffold workspace add mobile flutter",
-          "scaffold workspace list"
+          "scaffold data import"
         ]
-      }
-    ]
-  },
-  {
-    "category": "DevOps & Déploiement",
-    "commands": [
+      },
       {
-        "search": "deploy vercel railway docker github pages deploiement cible target prod",
-        "syntax": "deploy [--target] [--prod]",
-        "description": "Déploie le projet sur une plateforme cloud. Détecte automatiquement la plateforme selon les fichiers présents (vercel.json, railway.json, Dockerfile).",
-        "badge": "devops",
+        "search": "data reset Reinitialise la base (supprime toutes les donnees)",
+        "syntax": "data reset",
+        "description": "Reinitialise la base (supprime toutes les donnees)",
+        "badge": "commandesadd",
+        "options": [],
+        "examples": [
+          "scaffold data reset"
+        ]
+      },
+      {
+        "search": "data sections Liste les sections disponibles",
+        "syntax": "data sections",
+        "description": "Liste les sections disponibles",
+        "badge": "commandesadd",
+        "options": [],
+        "examples": [
+          "scaffold data sections"
+        ]
+      },
+      {
+        "search": "data set Ecrit une valeur dans la base",
+        "syntax": "data set <section> <key> <value>",
+        "description": "Ecrit une valeur dans la base",
+        "badge": "commandesadd",
         "options": [
-          { "flag": "--target", "desc": "Plateforme cible : vercel, railway, docker, github-pages" },
-          { "flag": "--prod", "desc": "Déploiement en production (Vercel seulement)" }
+          {
+            "flag": "<section>",
+            "desc": ""
+          },
+          {
+            "flag": "<key>",
+            "desc": ""
+          },
+          {
+            "flag": "<value>",
+            "desc": ""
+          }
         ],
         "examples": [
-          "scaffold deploy --target=vercel --prod",
-          "scaffold deploy --target=docker",
-          "scaffold deploy"
+          "scaffold data set"
         ]
       },
       {
-        "search": "docker compose file dockerfile dockerignore generer environnement conteneur",
-        "syntax": "docker [--type] [--output]",
-        "description": "Génère Dockerfile, .dockerignore et docker-compose.yml pour le projet.",
-        "badge": "docker",
-        "options": [
-          { "flag": "--type", "desc": "Type de projet : api (.NET), web (Node.js/nginx), full (les deux)" },
-          { "flag": "--output", "desc": "Dossier de sortie" }
-        ],
-        "examples": [
-          "scaffold docker --type=api",
-          "scaffold docker --type=web",
-          "scaffold docker --type=full"
-        ]
-      },
-      {
-        "search": "github init actions action gitignore ignore workflow ci configuration remote",
-        "syntax": "github [init|actions|action|ignore] [options]",
-        "description": "Configure GitHub pour le projet courant : création de dépôt, workflows CI, gitignore.",
-        "badge": "devops",
-        "options": [
-          { "flag": "init", "desc": "Crée un dépôt GitHub et pousse le projet (nécessite gh CLI)" },
-          { "flag": "actions --language", "desc": "Génère un workflow GitHub Actions CI pour le langage spécifié (dotnet, node, python, rust, go)" },
-          { "flag": "action", "desc": "Génère une GitHub Action Scaffolder pour exécuter scaffold batch dans la CI" },
-          { "flag": "ignore", "desc": "Génère un fichier .gitignore adapté au projet" }
-        ],
-        "examples": [
-          "scaffold github actions --language=dotnet",
-          "scaffold github action",
-          "scaffold github init"
-        ]
-      },
-      {
-        "search": "init projet complet docker ci github git environement initialisation",
-        "syntax": "init",
-        "description": "Initialise un projet Scaffolder complet en une commande : Docker, CI, GitHub, Git, .env, .gitignore. Combine les commandes docker, github actions, env, et git init en une seule étape.",
-        "badge": "devops",
+        "search": "data status Affiche l'etat de la base",
+        "syntax": "data status",
+        "description": "Affiche l'etat de la base",
+        "badge": "commandesadd",
         "options": [],
         "examples": [
-          "scaffold init"
-        ]
-      },
-      {
-        "search": "env environnement dotenv .env variables configuration",
-        "syntax": "env",
-        "description": "Génère des fichiers .env et .env.example avec les variables d'environnement typiques pour le projet détecté.",
-        "badge": "devops",
-        "options": [],
-        "examples": [
-          "scaffold env"
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Cycle de vie du projet",
-    "commands": [
-      {
-        "search": "build compiler projet dotnet npm cargo go",
-        "syntax": "build",
-        "description": "Compile le projet en utilisant l'outil approprié selon le type de projet détecté (dotnet build, npm run build, cargo build, go build, etc.).",
-        "badge": "build",
-        "options": [],
-        "examples": [
-          "scaffold build"
-        ]
-      },
-      {
-        "search": "test lancer tests projet dotnet npm cargo go pytest",
-        "syntax": "test",
-        "description": "Lance les tests du projet. Détecte automatiquement le framework de test (dotnet test, npm test, cargo test, go test, pytest, etc.).",
-        "badge": "build",
-        "options": [],
-        "examples": [
-          "scaffold test"
-        ]
-      },
-      {
-        "search": "run lancer demarrer projet dotnet run npm start cargo run go run python",
-        "syntax": "run",
-        "description": "Lance le projet (dotnet run, npm run dev, cargo run, go run, python main.py, etc.). Détecte automatiquement la commande appropriée.",
-        "badge": "build",
-        "options": [],
-        "examples": [
-          "scaffold run"
-        ]
-      },
-      {
-        "search": "clean nettoyer fichiers generes node_modules bin obj target dist pycache",
-        "syntax": "clean",
-        "description": "Nettoie les fichiers générés : node_modules, bin, obj, dist, target, __pycache__, .next, build.",
-        "badge": "build",
-        "options": [],
-        "examples": [
-          "scaffold clean"
-        ]
-      },
-      {
-        "search": "lint linter qualite code analyse dotnet npm cargo",
-        "syntax": "lint",
-        "description": "Exécute le linter du projet (dotnet format, npm run lint, cargo clippy, etc.).",
-        "badge": "qualité",
-        "options": [],
-        "examples": [
-          "scaffold lint"
-        ]
-      },
-      {
-        "search": "format formater code prettier dotnet format rustfmt",
-        "syntax": "format",
-        "description": "Formate le code du projet automatiquement (dotnet format, prettier, rustfmt, etc.).",
-        "badge": "qualité",
-        "options": [],
-        "examples": [
-          "scaffold format"
-        ]
-      },
-      {
-        "search": "update-deps mettre a jour dependances npm nuget cargo go pip outdated",
-        "syntax": "update-deps",
-        "description": "Met à jour toutes les dépendances du projet. Supporte npm, NuGet, Cargo, Go modules et pip.",
-        "badge": "maintenance",
-        "options": [],
-        "examples": [
-          "scaffold update-deps"
-        ]
-      },
-      {
-        "search": "info projet courant informations configuration detection",
-        "syntax": "info",
-        "description": "Affiche les informations du projet courant : type, version, dépendances, outils détectés.",
-        "badge": "projet",
-        "options": [],
-        "examples": [
-          "scaffold info"
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Templates & Registry",
-    "commands": [
-      {
-        "search": "registry template installer rechercher liste communaute remote",
-        "syntax": "registry [search|install|list] [options]",
-        "description": "Recherche et installe des templates depuis le registry distant ou local.",
-        "badge": "templates",
-        "options": [
-          { "flag": "search <query>", "desc": "Recherche des templates par mot-clé" },
-          { "flag": "install <name>", "desc": "Installe un template depuis le registry" },
-          { "flag": "list", "desc": "Liste les templates installés localement" }
-        ],
-        "examples": [
-          "scaffold registry search \"blog\"",
-          "scaffold registry install blog-template",
-          "scaffold registry list"
-        ]
-      },
-      {
-        "search": "search query trouver templates mots-cles chercher",
-        "syntax": "search <query>",
-        "description": "Recherche des templates dans le registry par mots-clés. Affiche les templates correspondants avec leur description et tags.",
-        "badge": "templates",
-        "options": [],
-        "examples": [
-          "scaffold search \"react\"",
-          "scaffold search \"api rest\"",
-          "scaffold search \"mobile\""
-        ]
-      },
-      {
-        "search": "compare deux templates cote a cote difference similaire",
-        "syntax": "compare <template1> <template2>",
-        "description": "Compare deux templates côte à côte : structure, fichiers, dépendances, métadonnées.",
-        "badge": "templates",
-        "options": [],
-        "examples": [
-          "scaffold compare vite next",
-          "scaffold compare webapi blazor"
-        ]
-      },
-      {
-        "search": "migrate migrer projet template vers un autre conversion",
-        "syntax": "migrate <from> <to> [--path]",
-        "description": "Migre un projet d'un template source vers un template cible. Préserve le code personnalisé autant que possible.",
-        "badge": "outils",
-        "options": [],
-        "examples": [
-          "scaffold migrate webapi blazor --path=./mon-projet"
-        ]
-      },
-      {
-        "search": "audit securite template vulnerabilite dependances npm audit dotnet cargo",
-        "syntax": "audit <template>",
-        "description": "Audite la sécurité d'un template ou projet. Vérifie les dépendances, les vulnérabilités connues, les fichiers sensibles, et les mauvaises pratiques.",
-        "badge": "sécurité",
-        "options": [],
-        "examples": [
-          "scaffold audit mon-projet"
-        ]
-      },
-      {
-        "search": "store generer site web statique marketplace templates catalogue html",
-        "syntax": "store [--output] [--publish]",
-        "description": "Génère un site web statique complet pour le marketplace de templates. Inclut tous les templates intégrés et personnalisés avec recherche, tags, et boutons de copie de commande.",
-        "badge": "templates",
-        "options": [
-          { "flag": "--output", "desc": "Dossier de sortie du site (défaut : ./template-store)" },
-          { "flag": "--publish", "desc": "Publie sur GitHub Pages après génération" }
-        ],
-        "examples": [
-          "scaffold store --output=./mon-site",
-          "scaffold store --publish"
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Automatisation",
-    "commands": [
-      {
-        "search": "batch generer plusieurs projets fichier yaml lot automatisation",
-        "syntax": "batch <file.yml>",
-        "description": "Génère plusieurs projets à partir d'un fichier YAML de configuration. Idéal pour l'automatisation CI et les templates d'entreprise.",
-        "badge": "automatisation",
-        "options": [],
-        "examples": [
-          "scaffold batch scaffold-batch.yml"
-        ]
-      },
-      {
-        "search": "watch surveiller dossier re-generer automatiquement watch mode developpement",
-        "syntax": "watch <template> [--name] [--watch-dir]",
-        "description": "Surveille un dossier et re-génère automatiquement le projet à chaque modification. Utilise un FileSystemWatcher.",
-        "badge": "automatisation",
-        "options": [
-          { "flag": "--name", "desc": "Nom du projet" },
-          { "flag": "--watch-dir", "desc": "Dossier à surveiller" }
-        ],
-        "examples": [
-          "scaffold watch webapi --name=mon-api --watch-dir=./src"
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Intelligence Artificielle",
-    "commands": [
-      {
-        "search": "suggest mot cle template suggestion ia recommander proposer",
-        "syntax": "suggest <keywords>",
-        "description": "Suggère un template à partir de mots-clés en langage naturel. Utilise l'IA si configurée, sinon une base de connaissances intégrée.",
-        "badge": "ia",
-        "options": [],
-        "examples": [
-          "scaffold suggest \"je veux un blog avec react et tailwind\"",
-          "scaffold suggest \"api rest en python\"",
-          "scaffold suggest \"application mobile ios android\""
-        ]
-      },
-      {
-        "search": "explain concept explication ia apprentissage definition tutoriel",
-        "syntax": "explain <concept>",
-        "description": "Explique un concept de développement avec des exemples concrets. Utilise l'IA si configurée.",
-        "badge": "ia",
-        "options": [],
-        "examples": [
-          "scaffold explain \"dependency injection\"",
-          "scaffold explain \"middleware\"",
-          "scaffold explain \"jwt\"",
-          "scaffold explain \"solid principles\""
-        ]
-      },
-      {
-        "search": "fix erreur solution correction ia debug probleme",
-        "syntax": "fix <error>",
-        "description": "Analyse un message d'erreur et propose une solution étape par étape. Utilise l'IA si configurée.",
-        "badge": "ia",
-        "options": [],
-        "examples": [
-          "scaffold fix \"CS1061: 'DbContext' does not contain a definition for 'Users'\"",
-          "scaffold fix \"Module not found: Can't resolve 'react-router-dom'\"",
-          "scaffold fix \"error[E0425]: cannot find value 'self' in this scope\""
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Configuration",
-    "commands": [
-      {
-        "search": "config configuration set get list import export cle api modele ia provider",
-        "syntax": "config [set|get|list|import|export] [options]",
-        "description": "Gère la configuration de Scaffolder : clés API, préférences, profils.",
-        "badge": "configuration",
-        "options": [
-          { "flag": "set <key> <value>", "desc": "Définit une valeur de configuration" },
-          { "flag": "get <key>", "desc": "Affiche une valeur de configuration" },
-          { "flag": "list", "desc": "Liste toutes les configurations" },
-          { "flag": "import <file.json>", "desc": "Importe une configuration depuis un fichier JSON" },
-          { "flag": "export <file.json>", "desc": "Exporte la configuration vers un fichier JSON" },
-          { "flag": "apiKey", "desc": "Clé API pour les services IA (OpenAI, Claude, etc.)" },
-          { "flag": "provider", "desc": "Fournisseur IA : openai, claude, gemini, grok" },
-          { "flag": "model", "desc": "Modèle IA (ex: gpt-4o-mini, claude-3-haiku)" },
-          { "flag": "fav", "desc": "Template favori pour scaffold new --fav" },
-          { "flag": "theme", "desc": "Thème du terminal" }
-        ],
-        "examples": [
-          "scaffold config set apiKey sk-xxxxx",
-          "scaffold config set provider grok",
-          "scaffold config set model gpt-4o",
-          "scaffold config set fav webapi",
-          "scaffold config list",
-          "scaffold config export ~/scaffold-config.json"
-        ]
-      },
-      {
-        "search": "diagnostic doctor environnement verifier outils installes dotnet node cargo go flutter",
-        "syntax": "doctor",
-        "description": "Diagnostique l'environnement : vérifie les outils installés (dotnet, node, npm, cargo, rustc, go, python, flutter, docker, git, gh), les versions, et la configuration Scaffolder.",
-        "badge": "diagnostic",
-        "options": [],
-        "examples": [
-          "scaffold doctor"
-        ]
-      },
-      {
-        "search": "project analyser diagnostiquer projet genere structure sante qualite",
-        "syntax": "project [--path]",
-        "description": "Analyse et diagnostique un projet généré : structure, santé, dépendances, configuration.",
-        "badge": "projet",
-        "options": [
-          { "flag": "--path", "desc": "Chemin du projet à analyser" }
-        ],
-        "examples": [
-          "scaffold project",
-          "scaffold project --path=./mon-projet"
-        ]
-      }
-    ]
-  },
-  {
-    "category": "Extensions & Plugins",
-    "commands": [
-      {
-        "search": "vscode extension visual studio code generer workspace configuration",
-        "syntax": "vscode [init|workspace] [options]",
-        "description": "Génère une extension VS Code complète ou configure l'espace de travail.",
-        "badge": "vscode",
-        "options": [
-          { "flag": "init <name>", "desc": "Crée une extension VS Code avec package.json, tsconfig, launch.json, activation events, et une commande exemple prête à publier" },
-          { "flag": "workspace", "desc": "Configure le dossier courant comme espace de travail VS Code (.code-workspace)" }
-        ],
-        "examples": [
-          "scaffold vscode init mon-extension",
-          "scaffold vscode workspace"
-        ]
-      },
-      {
-        "search": "plugin extensible add remove list search create marketplace",
-        "syntax": "plugin [list|add|remove|info|create|search] [options]",
-        "description": "Gère les plugins Scaffolder. Les plugins sont des scripts shell exécutables qui étendent les fonctionnalités.",
-        "badge": "extensible",
-        "options": [
-          { "flag": "list", "desc": "Liste les plugins installés" },
-          { "flag": "add <url>", "desc": "Ajoute un plugin depuis une URL Git" },
-          { "flag": "remove <name>", "desc": "Supprime un plugin installé" },
-          { "flag": "info <name>", "desc": "Affiche les détails d'un plugin" },
-          { "flag": "create <name>", "desc": "Crée un squelette de plugin avec plugin.json et main.sh" },
-          { "flag": "search <query>", "desc": "Cherche des plugins dans le marketplace communautaire" }
-        ],
-        "examples": [
-          "scaffold plugin list",
-          "scaffold plugin create mon-plugin",
-          "scaffold plugin search eslint",
-          "scaffold plugin info mon-plugin"
+          "scaffold data status"
         ]
       }
     ]
@@ -513,180 +178,1537 @@ export const commands: CommandCategory[] = [
     "category": "Utilitaires",
     "commands": [
       {
-        "search": "version afficher version courante configuree installee",
+        "search": "ai Utilise l'assistant IA configure (ou le mode hors ligne)",
+        "syntax": "ai",
+        "description": "Utilise l'assistant IA configure (ou le mode hors ligne)",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold ai"
+        ]
+      },
+      {
+        "search": "ai ask Pose une question a l'assistant",
+        "syntax": "ai ask <prompt> --max-tokens",
+        "description": "Pose une question a l'assistant",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<prompt>",
+            "desc": "Question a poser"
+          },
+          {
+            "flag": "--max-tokens",
+            "desc": "Nombre maximum de tokens en reponse"
+          }
+        ],
+        "examples": [
+          "scaffold ai ask"
+        ]
+      },
+      {
+        "search": "ai explain Explique un concept",
+        "syntax": "ai explain <concept>",
+        "description": "Explique un concept",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<concept>",
+            "desc": "Concept a expliquer"
+          }
+        ],
+        "examples": [
+          "scaffold ai explain"
+        ]
+      },
+      {
+        "search": "ai fix Propose une solution pour une erreur",
+        "syntax": "ai fix <error>",
+        "description": "Propose une solution pour une erreur",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<error>",
+            "desc": "Message d'erreur"
+          }
+        ],
+        "examples": [
+          "scaffold ai fix"
+        ]
+      },
+      {
+        "search": "ai models Liste les modeles par defaut par fournisseur",
+        "syntax": "ai models",
+        "description": "Liste les modeles par defaut par fournisseur",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold ai models"
+        ]
+      },
+      {
+        "search": "ai status Affiche la configuration IA",
+        "syntax": "ai status",
+        "description": "Affiche la configuration IA",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold ai status"
+        ]
+      },
+      {
+        "search": "ai suggest Suggere un template a partir de mots-cles",
+        "syntax": "ai suggest <keywords>",
+        "description": "Suggere un template a partir de mots-cles",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<keywords>",
+            "desc": "Mots-cles (ex: api rest python)"
+          }
+        ],
+        "examples": [
+          "scaffold ai suggest"
+        ]
+      },
+      {
+        "search": "ai test Verifie que la cle API fonctionne",
+        "syntax": "ai test",
+        "description": "Verifie que la cle API fonctionne",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold ai test"
+        ]
+      },
+      {
+        "search": "commands Affiche toutes les commandes du CLI (catalogue auto)",
+        "syntax": "commands --json",
+        "description": "Affiche toutes les commandes du CLI (catalogue auto)",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "--json",
+            "desc": "Sortie JSON (pour scripts/docs)"
+          }
+        ],
+        "examples": [
+          "scaffold commands"
+        ]
+      },
+      {
+        "search": "completion Genere les scripts d'auto-completion pour le shell",
+        "syntax": "completion <shell> --contextual",
+        "description": "Genere les scripts d'auto-completion pour le shell",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<shell>",
+            "desc": "Shell (bash, zsh, fish, powershell)"
+          },
+          {
+            "flag": "--contextual",
+            "desc": "Active les suggestions contextuelles (templates, outils installes)"
+          }
+        ],
+        "examples": [
+          "scaffold completion"
+        ]
+      },
+      {
+        "search": "desktop Lance l'interface graphique desktop (Tauri) si disponible",
+        "syntax": "desktop",
+        "description": "Lance l'interface graphique desktop (Tauri) si disponible",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold desktop"
+        ]
+      },
+      {
+        "search": "docs Genere de la documentation (API, README, wiki)",
+        "syntax": "docs",
+        "description": "Genere de la documentation (API, README, wiki)",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold docs"
+        ]
+      },
+      {
+        "search": "docs api Genere une documentation API (Markdown) depuis le code",
+        "syntax": "docs api",
+        "description": "Genere une documentation API (Markdown) depuis le code",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold docs api"
+        ]
+      },
+      {
+        "search": "docs openapi Genere un squelette OpenAPI/Swagger (openapi.yaml)",
+        "syntax": "docs openapi",
+        "description": "Genere un squelette OpenAPI/Swagger (openapi.yaml)",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold docs openapi"
+        ]
+      },
+      {
+        "search": "docs readme Genere un README.md squelette",
+        "syntax": "docs readme",
+        "description": "Genere un README.md squelette",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold docs readme"
+        ]
+      },
+      {
+        "search": "docs wiki Genere un wiki technique (dossier docs/)",
+        "syntax": "docs wiki",
+        "description": "Genere un wiki technique (dossier docs/)",
+        "badge": "utilitaires",
+        "options": [],
+        "examples": [
+          "scaffold docs wiki"
+        ]
+      },
+      {
+        "search": "license Genere un fichier de licence",
+        "syntax": "license <type> --author --year --output",
+        "description": "Genere un fichier de licence",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "<type>",
+            "desc": "Type de licence (mit, apache, gpl3, bsd2, isc, unlicense)"
+          },
+          {
+            "flag": "--author",
+            "desc": "Nom du titulaire du copyright"
+          },
+          {
+            "flag": "--year",
+            "desc": "Annee du copyright"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie (defaut: dossier courant)"
+          }
+        ],
+        "examples": [
+          "scaffold license"
+        ]
+      },
+      {
+        "search": "list Liste les templates disponibles",
+        "syntax": "list --json --available",
+        "description": "Liste les templates disponibles",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "--json",
+            "desc": "Sortie JSON (pour scripts)"
+          },
+          {
+            "flag": "--available",
+            "desc": "N'affiche que les templates dont l'outil est installe"
+          }
+        ],
+        "examples": [
+          "scaffold list"
+        ]
+      },
+      {
+        "search": "stats Affiche les statistiques d'utilisation locales",
+        "syntax": "stats --json --limit",
+        "description": "Affiche les statistiques d'utilisation locales",
+        "badge": "utilitaires",
+        "options": [
+          {
+            "flag": "--json",
+            "desc": "Sortie JSON"
+          },
+          {
+            "flag": "--limit",
+            "desc": "Nombre d'entrees d'historique a afficher"
+          }
+        ],
+        "examples": [
+          "scaffold stats"
+        ]
+      },
+      {
+        "search": "version Affiche la version de Scaffolder",
         "syntax": "version",
-        "description": "Affiche la version installée de Scaffolder.",
-        "badge": "shell",
+        "description": "Affiche la version de Scaffolder",
+        "badge": "utilitaires",
         "options": [],
         "examples": [
           "scaffold version"
-        ]
-      },
-      {
-        "search": "upgrade mettre a jour scaffolder mise a jour auto-update version",
-        "syntax": "upgrade",
-        "description": "Vérifie la dernière version disponible sur GitHub et installe la mise à jour automatiquement. Gère les permissions sudo si nécessaire.",
-        "badge": "maintenance",
-        "options": [],
-        "examples": [
-          "scaffold upgrade"
-        ]
-      },
-      {
-        "search": "completion shell auto-completion bash zsh powershell fish script",
-        "syntax": "completion <shell>",
-        "description": "Génère les scripts d'auto-complétion pour le shell. Supporte bash, zsh, fish, powershell.",
-        "badge": "shell",
-        "options": [],
-        "examples": [
-          "scaffold completion bash > /etc/bash_completion.d/scaffold",
-          "scaffold completion zsh > /usr/local/share/zsh/site-functions/_scaffold",
-          "scaffold completion fish > ~/.config/fish/completions/scaffold.fish",
-          "scaffold completion powershell > $PROFILE"
-        ]
-      },
-      {
-        "search": "license licence generer fichier mit apache gpl creative commons",
-        "syntax": "license <type>",
-        "description": "Génère un fichier de licence pour le projet. Supporte MIT, Apache-2.0, GPL-3.0, BSD-2, BSD-3, MPL-2.0, Unlicense, AGPL-3.0, LGPL-3.0.",
-        "badge": "utilitaires",
-        "options": [],
-        "examples": [
-          "scaffold license mit",
-          "scaffold license apache",
-          "scaffold license gpl"
-        ]
-      },
-      {
-        "search": "ui interface web locale navigateur lancher lancer dashboard port",
-        "syntax": "ui [--port]",
-        "description": "Lance une interface web locale pour Scaffolder. Un serveur HTTP intégré sert une page web interactive avec sélection de templates, génération de projets, et documentation intégrée.",
-        "badge": "interface",
-        "options": [
-          { "flag": "--port", "desc": "Port du serveur (défaut : 8080)" }
-        ],
-        "examples": [
-          "scaffold ui --port=3000"
-        ]
-      },
-      {
-        "search": "list liste templates disponibles installe json",
-        "syntax": "list [--json] [--available]",
-        "description": "Liste tous les templates disponibles (natifs, Hello World, registry). Avec --available, n'affiche que ceux dont l'outil requis est installé.",
-        "badge": "templates",
-        "options": [
-          { "flag": "--json", "desc": "Sortie JSON (pour scripts)" },
-          { "flag": "--available", "desc": "Templates dont l'outil est installé uniquement" }
-        ],
-        "examples": [
-          "scaffold list",
-          "scaffold list --available",
-          "scaffold list --json"
-        ]
-      },
-      {
-        "search": "stats statistiques historique utilisation locale",
-        "syntax": "stats [--json] [--limit]",
-        "description": "Affiche les statistiques d'utilisation locales : templates les plus créés et historique récent. Les données restent sur votre machine.",
-        "badge": "utilitaires",
-        "options": [
-          { "flag": "--json", "desc": "Sortie JSON" },
-          { "flag": "--limit", "desc": "Nombre d'entrées d'historique (défaut : 10)" }
-        ],
-        "examples": [
-          "scaffold stats",
-          "scaffold stats --limit 25 --json"
-        ]
-      },
-      {
-        "search": "ai assistant ia question demande suggestion mode hors ligne",
-        "syntax": "ai <status|test|ask|suggest|explain|fix|models>",
-        "description": "Utilise l'assistant IA configuré (OpenAI, Claude, Gemini, Grok) ou le mode hors ligne si aucune clé n'est définie. Regroupe les commandes suggest, explain et fix.",
-        "badge": "interface",
-        "options": [],
-        "examples": [
-          "scaffold ai status",
-          "scaffold ai ask \"Quelle différence entre REST et GraphQL ?\"",
-          "scaffold ai suggest api rest python"
-        ]
-      },
-      {
-        "search": "bug signaler rapport email github issue probleme",
-        "syntax": "bug <description>",
-        "description": "Signale un bug par email ou GitHub. Ouvre le client mail par défaut avec un rapport pré-rempli contenant la description et les informations système.",
-        "badge": "support",
-        "options": [],
-        "examples": [
-          "scaffold bug \"le template webapi ne genere pas les controleurs\"",
-          "scaffold bug \"crash quand j'utilise --dry-run avec --verbose\""
         ]
       }
     ]
   },
   {
-    "category": "Commandes additionnelles",
+    "category": "Templates & Registry",
     "commands": [
       {
-        "search": "add composant controller entity repository service page migration middleware filter component hook route test",
-        "syntax": "add <type> <name> [--output] [--dry-run] [--list]",
-        "description": "Génère un composant individuel dans le projet courant. Le type et le code produit dépendent du langage détecté (.NET, Node, Python, Go, Rust).",
-        "badge": "génération",
+        "search": "audit Audite la sécurité d'un template ou projet",
+        "syntax": "audit <template>",
+        "description": "Audite la sécurité d'un template ou projet",
+        "badge": "templatesreg",
         "options": [
-          { "flag": "type", "desc": "Type de composant (controller, entity, repository, service, page, migration, middleware, filter, component, hook, route, test…)" },
-          { "flag": "name", "desc": "Nom du composant" },
-          { "flag": "--output", "desc": "Dossier de sortie" },
-          { "flag": "--dry-run", "desc": "Prévisualisation sans générer" },
-          { "flag": "--list", "desc": "Liste les types disponibles pour le projet détecté" }
+          {
+            "flag": "<template>",
+            "desc": "Template ou dossier à auditer"
+          }
         ],
         "examples": [
-          "scaffold add controller Users",
-          "scaffold add component Button --list"
+          "scaffold audit"
         ]
       },
       {
-        "search": "ci integration continue github gitlab jenkins pipeline workflow",
-        "syntax": "ci [--provider] [--language] [--output]",
-        "description": "Génère des fichiers CI/CD (GitHub Actions, GitLab CI, Jenkins).",
-        "badge": "intégration",
+        "search": "compare Compare deux templates cote-a-cote",
+        "syntax": "compare <template1> <template2>",
+        "description": "Compare deux templates cote-a-cote",
+        "badge": "templatesreg",
         "options": [
-          { "flag": "--provider", "desc": "Fournisseur CI (github, gitlab, jenkins)" },
-          { "flag": "--language", "desc": "Langage du projet (auto-détecté si omis)" },
-          { "flag": "--output", "desc": "Dossier de sortie" }
+          {
+            "flag": "<template1>",
+            "desc": "Premier template"
+          },
+          {
+            "flag": "<template2>",
+            "desc": "Second template"
+          }
         ],
         "examples": [
-          "scaffold ci --provider github",
-          "scaffold ci --provider gitlab --language python"
+          "scaffold compare"
         ]
       },
       {
-        "search": "data base donnees export import reset get set sections status json chiffre",
-        "syntax": "data <status|export|import|reset|sections|get|set>",
-        "description": "Gère la base de données locale chiffrée (AES-256) : export, import, lecture et écriture de valeurs.",
-        "badge": "configuration",
+        "search": "migrate Migre un projet d'un template a un autre",
+        "syntax": "migrate <from> <to> --path",
+        "description": "Migre un projet d'un template a un autre",
+        "badge": "templatesreg",
         "options": [
-          { "flag": "status", "desc": "Affiche l'état de la base" },
-          { "flag": "export", "desc": "Exporte la base en JSON lisible" },
-          { "flag": "import", "desc": "Importe une base depuis un JSON" },
-          { "flag": "reset", "desc": "Réinitialise la base (supprime toutes les données)" },
-          { "flag": "sections", "desc": "Liste les sections disponibles" },
-          { "flag": "get <section> <key>", "desc": "Lit une valeur" },
-          { "flag": "set <section> <key> <value>", "desc": "Écrit une valeur" }
+          {
+            "flag": "<from>",
+            "desc": "Template source (ex: express)"
+          },
+          {
+            "flag": "<to>",
+            "desc": "Template destination (ex: fastify)"
+          },
+          {
+            "flag": "--path",
+            "desc": "Chemin du projet a migrer"
+          }
         ],
         "examples": [
-          "scaffold data export backup.json",
-          "scaffold data import backup.json"
+          "scaffold migrate"
         ]
       },
       {
-        "search": "tui interface terminal interactif plein ecran",
-        "syntax": "tui",
-        "description": "Ouvre l'interface terminal interactive (Terminal.Gui) : thème clair/sombre, menu F1–F9, assistant IA intégré.",
-        "badge": "interface",
+        "search": "registry Recherche et installe des templates depuis le registry",
+        "syntax": "registry",
+        "description": "Recherche et installe des templates depuis le registry",
+        "badge": "templatesreg",
         "options": [],
         "examples": [
-          "scaffold tui"
+          "scaffold registry"
+        ]
+      },
+      {
+        "search": "registry community Liste les templates communautaires disponibles",
+        "syntax": "registry community",
+        "description": "Liste les templates communautaires disponibles",
+        "badge": "templatesreg",
+        "options": [],
+        "examples": [
+          "scaffold registry community"
+        ]
+      },
+      {
+        "search": "registry graph Affiche le graphe de dependances des templates",
+        "syntax": "registry graph",
+        "description": "Affiche le graphe de dependances des templates",
+        "badge": "templatesreg",
+        "options": [],
+        "examples": [
+          "scaffold registry graph"
+        ]
+      },
+      {
+        "search": "registry install Installe un template depuis le registry",
+        "syntax": "registry install <template>",
+        "description": "Installe un template depuis le registry",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold registry install"
+        ]
+      },
+      {
+        "search": "registry list Liste les templates installes",
+        "syntax": "registry list",
+        "description": "Liste les templates installes",
+        "badge": "templatesreg",
+        "options": [],
+        "examples": [
+          "scaffold registry list"
+        ]
+      },
+      {
+        "search": "registry search Cherche un template dans le registry",
+        "syntax": "registry search <query>",
+        "description": "Cherche un template dans le registry",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<query>",
+            "desc": "Terme de recherche (ex: api, react, rust)"
+          }
+        ],
+        "examples": [
+          "scaffold registry search"
+        ]
+      },
+      {
+        "search": "registry share Partage les templates locaux avec l'équipe (git push vers le registry d'équipe)",
+        "syntax": "registry share --repo",
+        "description": "Partage les templates locaux avec l'équipe (git push vers le registry d'équipe)",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "--repo",
+            "desc": "URL ou chemin du repo d'équipe (defaut : config teamRegistry)"
+          }
+        ],
+        "examples": [
+          "scaffold registry share"
+        ]
+      },
+      {
+        "search": "registry sync Synchronise les templates depuis le registry d'équipe (git pull)",
+        "syntax": "registry sync --repo",
+        "description": "Synchronise les templates depuis le registry d'équipe (git pull)",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "--repo",
+            "desc": "URL ou chemin du repo d'équipe (defaut : config teamRegistry)"
+          }
+        ],
+        "examples": [
+          "scaffold registry sync"
+        ]
+      },
+      {
+        "search": "search Recherche des templates dans le registry",
+        "syntax": "search <query> --trending --new --similar --tag",
+        "description": "Recherche des templates dans le registry",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<query>",
+            "desc": "Terme de recherche"
+          },
+          {
+            "flag": "--trending",
+            "desc": "Templates populaires de la semaine"
+          },
+          {
+            "flag": "--new",
+            "desc": "Templates recents"
+          },
+          {
+            "flag": "--similar",
+            "desc": "Templates similaires a un existant"
+          },
+          {
+            "flag": "--tag",
+            "desc": "Filtre par tag (api, frontend, mobile, cli)"
+          }
+        ],
+        "examples": [
+          "scaffold search"
+        ]
+      },
+      {
+        "search": "store Genere un site web statique pour le marketplace de templates",
+        "syntax": "store --output --publish",
+        "description": "Genere un site web statique pour le marketplace de templates",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie du site"
+          },
+          {
+            "flag": "--publish",
+            "desc": "Publie sur GitHub Pages apres generation"
+          }
+        ],
+        "examples": [
+          "scaffold store"
+        ]
+      },
+      {
+        "search": "template Gère les templates de projet",
+        "syntax": "template",
+        "description": "Gère les templates de projet",
+        "badge": "templatesreg",
+        "options": [],
+        "examples": [
+          "scaffold template"
+        ]
+      },
+      {
+        "search": "template deps Affiche les dependances d'un template",
+        "syntax": "template deps <template>",
+        "description": "Affiche les dependances d'un template",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold template deps"
+        ]
+      },
+      {
+        "search": "template from-dir Cree un template depuis un dossier existant (reverse scaffold)",
+        "syntax": "template from-dir <path> --name",
+        "description": "Cree un template depuis un dossier existant (reverse scaffold)",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<path>",
+            "desc": "Dossier a analyser"
+          },
+          {
+            "flag": "--name",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold template from-dir"
+        ]
+      },
+      {
+        "search": "template history Affiche l'historique des versions d'un template",
+        "syntax": "template history <template>",
+        "description": "Affiche l'historique des versions d'un template",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold template history"
+        ]
+      },
+      {
+        "search": "template lock Verrouille un template a une version exacte",
+        "syntax": "template lock <template> <version>",
+        "description": "Verrouille un template a une version exacte",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          },
+          {
+            "flag": "<version>",
+            "desc": "Version (ex: 1.2.3)"
+          }
+        ],
+        "examples": [
+          "scaffold template lock"
+        ]
+      },
+      {
+        "search": "template outdated Detecte les templates obsoletes et propose une mise a jour",
+        "syntax": "template outdated",
+        "description": "Detecte les templates obsoletes et propose une mise a jour",
+        "badge": "templatesreg",
+        "options": [],
+        "examples": [
+          "scaffold template outdated"
+        ]
+      },
+      {
+        "search": "template publish Publie un template local sur le registry",
+        "syntax": "template publish <path> --name --description --tags --remote",
+        "description": "Publie un template local sur le registry",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<path>",
+            "desc": "Chemin du dossier template"
+          },
+          {
+            "flag": "--name",
+            "desc": "Nom du template"
+          },
+          {
+            "flag": "--description",
+            "desc": "Description du template"
+          },
+          {
+            "flag": "--tags",
+            "desc": "Tags"
+          },
+          {
+            "flag": "--remote",
+            "desc": "Publie sur le registry distant (si configuré)"
+          }
+        ],
+        "examples": [
+          "scaffold template publish"
+        ]
+      },
+      {
+        "search": "template stats Affiche les statistiques d'utilisation d'un template",
+        "syntax": "template stats <template>",
+        "description": "Affiche les statistiques d'utilisation d'un template",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold template stats"
+        ]
+      },
+      {
+        "search": "template unlock Déverrouille un template",
+        "syntax": "template unlock <template>",
+        "description": "Déverrouille un template",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<template>",
+            "desc": "Nom du template"
+          }
+        ],
+        "examples": [
+          "scaffold template unlock"
+        ]
+      },
+      {
+        "search": "template validate Valide la structure d'un template local",
+        "syntax": "template validate <path>",
+        "description": "Valide la structure d'un template local",
+        "badge": "templatesreg",
+        "options": [
+          {
+            "flag": "<path>",
+            "desc": "Chemin du dossier template"
+          }
+        ],
+        "examples": [
+          "scaffold template validate"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Automatisation",
+    "commands": [
+      {
+        "search": "batch Genere plusieurs projets depuis un fichier YAML",
+        "syntax": "batch <file>",
+        "description": "Genere plusieurs projets depuis un fichier YAML",
+        "badge": "automatisati",
+        "options": [
+          {
+            "flag": "<file>",
+            "desc": "Fichier YAML de description des projets"
+          }
+        ],
+        "examples": [
+          "scaffold batch"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Cycle de vie du projet",
+    "commands": [
+      {
+        "search": "build Compile le projet",
+        "syntax": "build",
+        "description": "Compile le projet",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold build"
+        ]
+      },
+      {
+        "search": "clean Nettoie les fichiers generes (node_modules, bin, obj...)",
+        "syntax": "clean --all",
+        "description": "Nettoie les fichiers generes (node_modules, bin, obj...)",
+        "badge": "cycledeviedu",
+        "options": [
+          {
+            "flag": "--all",
+            "desc": "Nettoie tout (y compris verrous)"
+          }
+        ],
+        "examples": [
+          "scaffold clean"
+        ]
+      },
+      {
+        "search": "format Formate le code du projet",
+        "syntax": "format",
+        "description": "Formate le code du projet",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold format"
+        ]
+      },
+      {
+        "search": "info Affiche les informations du projet courant",
+        "syntax": "info",
+        "description": "Affiche les informations du projet courant",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold info"
+        ]
+      },
+      {
+        "search": "lint Execute le linter du projet",
+        "syntax": "lint",
+        "description": "Execute le linter du projet",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold lint"
+        ]
+      },
+      {
+        "search": "run Lance le projet (npm run dev, dotnet run, cargo run...)",
+        "syntax": "run",
+        "description": "Lance le projet (npm run dev, dotnet run, cargo run...)",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold run"
+        ]
+      },
+      {
+        "search": "test Lance les tests du projet",
+        "syntax": "test",
+        "description": "Lance les tests du projet",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold test"
+        ]
+      },
+      {
+        "search": "update-deps Met a jour les dependances du projet (npm, nuget, cargo, go, pip)",
+        "syntax": "update-deps",
+        "description": "Met a jour les dependances du projet (npm, nuget, cargo, go, pip)",
+        "badge": "cycledeviedu",
+        "options": [],
+        "examples": [
+          "scaffold update-deps"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Configuration",
+    "commands": [
+      {
+        "search": "config Gère la configuration de Scaffolder",
+        "syntax": "config",
+        "description": "Gère la configuration de Scaffolder",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold config"
+        ]
+      },
+      {
+        "search": "config export Exporte la configuration vers un fichier",
+        "syntax": "config export <file>",
+        "description": "Exporte la configuration vers un fichier",
+        "badge": "configuratio",
+        "options": [
+          {
+            "flag": "<file>",
+            "desc": "Fichier de destination (.json)"
+          }
+        ],
+        "examples": [
+          "scaffold config export"
+        ]
+      },
+      {
+        "search": "config get Affiche une valeur de configuration",
+        "syntax": "config get <key>",
+        "description": "Affiche une valeur de configuration",
+        "badge": "configuratio",
+        "options": [
+          {
+            "flag": "<key>",
+            "desc": ""
+          }
+        ],
+        "examples": [
+          "scaffold config get"
+        ]
+      },
+      {
+        "search": "config import Importe une configuration depuis un fichier",
+        "syntax": "config import <file>",
+        "description": "Importe une configuration depuis un fichier",
+        "badge": "configuratio",
+        "options": [
+          {
+            "flag": "<file>",
+            "desc": "Fichier de config a importer (.json)"
+          }
+        ],
+        "examples": [
+          "scaffold config import"
+        ]
+      },
+      {
+        "search": "config init Initialise la configuration",
+        "syntax": "config init",
+        "description": "Initialise la configuration",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold config init"
+        ]
+      },
+      {
+        "search": "config profile Gère les profils de configuration",
+        "syntax": "config profile",
+        "description": "Gère les profils de configuration",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold config profile"
+        ]
+      },
+      {
+        "search": "config reset Réinitialise la configuration",
+        "syntax": "config reset",
+        "description": "Réinitialise la configuration",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold config reset"
+        ]
+      },
+      {
+        "search": "config set Définit une valeur de configuration",
+        "syntax": "config set <key> <value>",
+        "description": "Définit une valeur de configuration",
+        "badge": "configuratio",
+        "options": [
+          {
+            "flag": "<key>",
+            "desc": ""
+          },
+          {
+            "flag": "<value>",
+            "desc": ""
+          }
+        ],
+        "examples": [
+          "scaffold config set"
+        ]
+      },
+      {
+        "search": "doctor Diagnostique l'environnement et la configuration",
+        "syntax": "doctor --json",
+        "description": "Diagnostique l'environnement et la configuration",
+        "badge": "configuratio",
+        "options": [
+          {
+            "flag": "--json",
+            "desc": "Sortie JSON"
+          }
+        ],
+        "examples": [
+          "scaffold doctor"
+        ]
+      },
+      {
+        "search": "project Diagnostique et analyse un projet genere",
+        "syntax": "project",
+        "description": "Diagnostique et analyse un projet genere",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold project"
+        ]
+      },
+      {
+        "search": "project analyze Analyse un dossier et detecte le template/language",
+        "syntax": "project analyze",
+        "description": "Analyse un dossier et detecte le template/language",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold project analyze"
+        ]
+      },
+      {
+        "search": "project architecture Analyse l'architecture du projet et suggere des ameliorations",
+        "syntax": "project architecture",
+        "description": "Analyse l'architecture du projet et suggere des ameliorations",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold project architecture"
+        ]
+      },
+      {
+        "search": "project doctor Diagnostique un projet : dependances, SDK, conflits",
+        "syntax": "project doctor",
+        "description": "Diagnostique un projet : dependances, SDK, conflits",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold project doctor"
+        ]
+      },
+      {
+        "search": "project upgrade Met a jour un projet vers la derniere version du template",
+        "syntax": "project upgrade",
+        "description": "Met a jour un projet vers la derniere version du template",
+        "badge": "configuratio",
+        "options": [],
+        "examples": [
+          "scaffold project upgrade"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "DevOps & Déploiement",
+    "commands": [
+      {
+        "search": "deploy Deploie le projet (Vercel, Railway, Docker, GitHub Pages, Kubernetes)",
+        "syntax": "deploy --target --prod",
+        "description": "Deploie le projet (Vercel, Railway, Docker, GitHub Pages, Kubernetes)",
+        "badge": "devopsdploie",
+        "options": [
+          {
+            "flag": "--target",
+            "desc": "Plateforme (vercel, railway, docker, github-pages, kubernetes)"
+          },
+          {
+            "flag": "--prod",
+            "desc": "Deploiement en production"
+          }
+        ],
+        "examples": [
+          "scaffold deploy"
+        ]
+      },
+      {
+        "search": "docker Genere Dockerfile et docker-compose.yml",
+        "syntax": "docker --type --output",
+        "description": "Genere Dockerfile et docker-compose.yml",
+        "badge": "devopsdploie",
+        "options": [
+          {
+            "flag": "--type",
+            "desc": "Type de projet (api, web, mobile, full)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          }
+        ],
+        "examples": [
+          "scaffold docker"
+        ]
+      },
+      {
+        "search": "env Genere des fichiers .env et .env.example",
+        "syntax": "env --type --output",
+        "description": "Genere des fichiers .env et .env.example",
+        "badge": "devopsdploie",
+        "options": [
+          {
+            "flag": "--type",
+            "desc": "Type de projet (api, web, mobile, docker)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          }
+        ],
+        "examples": [
+          "scaffold env"
+        ]
+      },
+      {
+        "search": "github Configure GitHub pour le projet courant (init, actions, gitignore)",
+        "syntax": "github",
+        "description": "Configure GitHub pour le projet courant (init, actions, gitignore)",
+        "badge": "devopsdploie",
+        "options": [],
+        "examples": [
+          "scaffold github"
+        ]
+      },
+      {
+        "search": "github action Genere une GitHub Action Scaffolder pour CI",
+        "syntax": "github action",
+        "description": "Genere une GitHub Action Scaffolder pour CI",
+        "badge": "devopsdploie",
+        "options": [],
+        "examples": [
+          "scaffold github action"
+        ]
+      },
+      {
+        "search": "github actions Genere un workflow GitHub Actions",
+        "syntax": "github actions --language",
+        "description": "Genere un workflow GitHub Actions",
+        "badge": "devopsdploie",
+        "options": [
+          {
+            "flag": "--language",
+            "desc": "Langage du projet (dotnet, node, python, rust, go)"
+          }
+        ],
+        "examples": [
+          "scaffold github actions"
+        ]
+      },
+      {
+        "search": "github init Cree un depot GitHub et pousse le projet",
+        "syntax": "github init",
+        "description": "Cree un depot GitHub et pousse le projet",
+        "badge": "devopsdploie",
+        "options": [],
+        "examples": [
+          "scaffold github init"
+        ]
+      },
+      {
+        "search": "init Initialise un projet Scaffolder complet (Docker, CI, GitHub, Git)",
+        "syntax": "init --name --type --language --ci --no-docker --no-git --git",
+        "description": "Initialise un projet Scaffolder complet (Docker, CI, GitHub, Git)",
+        "badge": "devopsdploie",
+        "options": [
+          {
+            "flag": "--name",
+            "desc": "Nom du projet"
+          },
+          {
+            "flag": "--type",
+            "desc": "Type de projet (api, web, full)"
+          },
+          {
+            "flag": "--language",
+            "desc": "Langage du projet (detecte automatiquement si absent)"
+          },
+          {
+            "flag": "--ci",
+            "desc": "Genere aussi le workflow CI/CD"
+          },
+          {
+            "flag": "--no-docker",
+            "desc": "Ne pas generer Docker"
+          },
+          {
+            "flag": "--no-git",
+            "desc": "Ne pas initialiser Git"
+          },
+          {
+            "flag": "--git",
+            "desc": "URL du depot Git a cloner (ex: https://github.com/user/repo.git)"
+          }
+        ],
+        "examples": [
+          "scaffold init"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Intelligence Artificielle",
+    "commands": [
+      {
+        "search": "explain Explique un concept de developpement",
+        "syntax": "explain <concept>",
+        "description": "Explique un concept de developpement",
+        "badge": "intelligence",
+        "options": [
+          {
+            "flag": "<concept>",
+            "desc": "Concept a expliquer (ex: middleware, mvc, docker)"
+          }
+        ],
+        "examples": [
+          "scaffold explain"
+        ]
+      },
+      {
+        "search": "fix Suggere une solution pour une erreur",
+        "syntax": "fix <error>",
+        "description": "Suggere une solution pour une erreur",
+        "badge": "intelligence",
+        "options": [
+          {
+            "flag": "<error>",
+            "desc": "Message d'erreur ou code (ex: CS1061 port already in use)"
+          }
+        ],
+        "examples": [
+          "scaffold fix"
+        ]
+      },
+      {
+        "search": "suggest Suggere un template a partir de mots-cles",
+        "syntax": "suggest <keywords>",
+        "description": "Suggere un template a partir de mots-cles",
+        "badge": "intelligence",
+        "options": [
+          {
+            "flag": "<keywords>",
+            "desc": "Mots-cles decrivant le projet (ex: api react mobile)"
+          }
+        ],
+        "examples": [
+          "scaffold suggest"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Génération de projets",
+    "commands": [
+      {
+        "search": "generate Cree un template personnalise via IA",
+        "syntax": "generate <description> --name --dry-run",
+        "description": "Cree un template personnalise via IA",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "<description>",
+            "desc": "Description du template en langage naturel (ex: api rest avec mongodb)"
+          },
+          {
+            "flag": "--name",
+            "desc": "Nom du projet"
+          },
+          {
+            "flag": "--dry-run",
+            "desc": "Affiche sans creer"
+          }
+        ],
+        "examples": [
+          "scaffold generate"
+        ]
+      },
+      {
+        "search": "microservices Genere une architecture microservices (services + gateway + broker)",
+        "syntax": "microservices --name --services --gateway --broker --output",
+        "description": "Genere une architecture microservices (services + gateway + broker)",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "--name",
+            "desc": "Nom du projet"
+          },
+          {
+            "flag": "--services",
+            "desc": "Services separes par des virgules (ex: users,orders,payments)"
+          },
+          {
+            "flag": "--gateway",
+            "desc": "Gateway (none, yarp, nginx)"
+          },
+          {
+            "flag": "--broker",
+            "desc": "Broker de messages (none, rabbitmq, kafka)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          }
+        ],
+        "examples": [
+          "scaffold microservices"
+        ]
+      },
+      {
+        "search": "new Crée un nouveau projet",
+        "syntax": "new --name --template --language --output --dry-run --silent --no-git --verbose --fav --auth --db --arch --docker --ci --list --force --framework",
+        "description": "Crée un nouveau projet",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "--name",
+            "desc": "Nom du projet"
+          },
+          {
+            "flag": "--template",
+            "desc": "Template (hello, dotnet, npm, cargo, go, python, flutter)"
+          },
+          {
+            "flag": "--language",
+            "desc": "Langage (python, javascript, typescript, c#, rust, go, ruby, php, dart, swift, kotlin, java, zig, scala, elixir, crystal)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          },
+          {
+            "flag": "--dry-run",
+            "desc": "Prévisualisation sans générer"
+          },
+          {
+            "flag": "--silent",
+            "desc": "Mode silencieux (pour CI)"
+          },
+          {
+            "flag": "--no-git",
+            "desc": "Ne pas initialiser Git"
+          },
+          {
+            "flag": "--verbose",
+            "desc": "Mode verbeux (logs détaillés)"
+          },
+          {
+            "flag": "--fav",
+            "desc": "Utilise le template favori (configuré avec scaffold config set fav <template>)"
+          },
+          {
+            "flag": "--auth",
+            "desc": "Type d'authentification (none, jwt, identity)"
+          },
+          {
+            "flag": "--db",
+            "desc": "Base de donnees (sqlite, sqlserver, postgresql, none)"
+          },
+          {
+            "flag": "--arch",
+            "desc": "Architecture (clean, mvc, minimal)"
+          },
+          {
+            "flag": "--docker",
+            "desc": "Generer le Dockerfile"
+          },
+          {
+            "flag": "--ci",
+            "desc": "Generer la config CI/CD"
+          },
+          {
+            "flag": "--list",
+            "desc": "Liste les templates disponibles"
+          },
+          {
+            "flag": "--force",
+            "desc": "Ecrase le dossier de sortie sans confirmation"
+          },
+          {
+            "flag": "--framework",
+            "desc": "Framework cible .NET (ex: net10.0) ou variante (ex: react-ts)"
+          }
+        ],
+        "examples": [
+          "scaffold new"
+        ]
+      },
+      {
+        "search": "stack Génère un projet fullstack (frontend + backend + db)",
+        "syntax": "stack --name --frontend --backend --db --output",
+        "description": "Génère un projet fullstack (frontend + backend + db)",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "--name",
+            "desc": "Nom du projet"
+          },
+          {
+            "flag": "--frontend",
+            "desc": "Frontend (react, vue, svelte, next, nuxt)"
+          },
+          {
+            "flag": "--backend",
+            "desc": "Backend (webapi, fastapi, laravel, rails)"
+          },
+          {
+            "flag": "--db",
+            "desc": "Base de donnees (postgres, mysql, sqlite, mongodb)"
+          },
+          {
+            "flag": "--output",
+            "desc": "Dossier de sortie"
+          }
+        ],
+        "examples": [
+          "scaffold stack"
+        ]
+      },
+      {
+        "search": "workspace Cree et gere des workspaces multi-projets (monorepo)",
+        "syntax": "workspace",
+        "description": "Cree et gere des workspaces multi-projets (monorepo)",
+        "badge": "gnrationdepr",
+        "options": [],
+        "examples": [
+          "scaffold workspace"
+        ]
+      },
+      {
+        "search": "workspace add Ajoute un sous-projet au workspace",
+        "syntax": "workspace add <name> <template>",
+        "description": "Ajoute un sous-projet au workspace",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom du sous-projet"
+          },
+          {
+            "flag": "<template>",
+            "desc": "Template (vite, webapi, etc.)"
+          }
+        ],
+        "examples": [
+          "scaffold workspace add"
+        ]
+      },
+      {
+        "search": "workspace init Initialise un workspace monorepo",
+        "syntax": "workspace init <name> --projects --manager",
+        "description": "Initialise un workspace monorepo",
+        "badge": "gnrationdepr",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom du workspace"
+          },
+          {
+            "flag": "--projects",
+            "desc": "Liste des sous-projets (ex: frontend+vite,backend+webapi)"
+          },
+          {
+            "flag": "--manager",
+            "desc": "Gestionnaire de paquets (npm, dotnet, cargo)"
+          }
+        ],
+        "examples": [
+          "scaffold workspace init"
+        ]
+      },
+      {
+        "search": "workspace list Liste les sous-projets du workspace",
+        "syntax": "workspace list",
+        "description": "Liste les sous-projets du workspace",
+        "badge": "gnrationdepr",
+        "options": [],
+        "examples": [
+          "scaffold workspace list"
+        ]
+      }
+    ]
+  },
+  {
+    "category": "Extensions & Plugins",
+    "commands": [
+      {
+        "search": "plugin Gère les plugins Scaffolder",
+        "syntax": "plugin",
+        "description": "Gère les plugins Scaffolder",
+        "badge": "extensionspl",
+        "options": [],
+        "examples": [
+          "scaffold plugin"
+        ]
+      },
+      {
+        "search": "plugin add Ajoute un plugin depuis une URL Git",
+        "syntax": "plugin add <url>",
+        "description": "Ajoute un plugin depuis une URL Git",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<url>",
+            "desc": "URL du dépôt Git du plugin"
+          }
+        ],
+        "examples": [
+          "scaffold plugin add"
+        ]
+      },
+      {
+        "search": "plugin create Crée un squelette de plugin",
+        "syntax": "plugin create <name> --language",
+        "description": "Crée un squelette de plugin",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom du plugin"
+          },
+          {
+            "flag": "--language",
+            "desc": "Langage du plugin : shell (defaut), python, node, dotnet"
+          }
+        ],
+        "examples": [
+          "scaffold plugin create"
+        ]
+      },
+      {
+        "search": "plugin info Affiche les détails d'un plugin",
+        "syntax": "plugin info <name>",
+        "description": "Affiche les détails d'un plugin",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom du plugin"
+          }
+        ],
+        "examples": [
+          "scaffold plugin info"
+        ]
+      },
+      {
+        "search": "plugin list Liste les plugins installés",
+        "syntax": "plugin list",
+        "description": "Liste les plugins installés",
+        "badge": "extensionspl",
+        "options": [],
+        "examples": [
+          "scaffold plugin list"
+        ]
+      },
+      {
+        "search": "plugin remove Supprime un plugin installé",
+        "syntax": "plugin remove <name>",
+        "description": "Supprime un plugin installé",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom du plugin"
+          }
+        ],
+        "examples": [
+          "scaffold plugin remove"
+        ]
+      },
+      {
+        "search": "plugin search Cherche des plugins dans le marketplace",
+        "syntax": "plugin search <query>",
+        "description": "Cherche des plugins dans le marketplace",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<query>",
+            "desc": "Terme de recherche"
+          }
+        ],
+        "examples": [
+          "scaffold plugin search"
+        ]
+      },
+      {
+        "search": "vscode Genere une extension VS Code ou configure le projet",
+        "syntax": "vscode",
+        "description": "Genere une extension VS Code ou configure le projet",
+        "badge": "extensionspl",
+        "options": [],
+        "examples": [
+          "scaffold vscode"
+        ]
+      },
+      {
+        "search": "vscode init Cree un squelette d'extension VS Code",
+        "syntax": "vscode init <name>",
+        "description": "Cree un squelette d'extension VS Code",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "<name>",
+            "desc": "Nom de l'extension"
+          }
+        ],
+        "examples": [
+          "scaffold vscode init"
+        ]
+      },
+      {
+        "search": "vscode launch Genere .vscode/launch.json pour le projet",
+        "syntax": "vscode launch",
+        "description": "Genere .vscode/launch.json pour le projet",
+        "badge": "extensionspl",
+        "options": [],
+        "examples": [
+          "scaffold vscode launch"
+        ]
+      },
+      {
+        "search": "vscode publish Emballe et publie l'extension sur le marketplace VS Code",
+        "syntax": "vscode publish --dir --token --package-only",
+        "description": "Emballe et publie l'extension sur le marketplace VS Code",
+        "badge": "extensionspl",
+        "options": [
+          {
+            "flag": "--dir",
+            "desc": "Dossier de l'extension (defaut : courant)"
+          },
+          {
+            "flag": "--token",
+            "desc": "Personal Access Token du marketplace (ou via config vscodeToken)"
+          },
+          {
+            "flag": "--package-only",
+            "desc": "Genere le .vsix sans publier"
+          }
+        ],
+        "examples": [
+          "scaffold vscode publish"
+        ]
+      },
+      {
+        "search": "vscode settings Genere .vscode/settings.json pour le projet",
+        "syntax": "vscode settings",
+        "description": "Genere .vscode/settings.json pour le projet",
+        "badge": "extensionspl",
+        "options": [],
+        "examples": [
+          "scaffold vscode settings"
         ]
       }
     ]
   }
-]
+];

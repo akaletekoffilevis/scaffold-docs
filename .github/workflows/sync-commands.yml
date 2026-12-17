@@ -1,0 +1,53 @@
+name: Sync commands from CLI
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: akaletekoffilevis/Scaffolder-CLI
+          path: cli
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0'
+
+      - name: Build CLI
+        working-directory: cli/Scaffolder
+        run: dotnet build Scaffolder.csproj -c Release
+
+      - uses: actions/checkout@v4
+        with:
+          path: docs
+
+      - name: Generate commands.json
+        working-directory: docs
+        run: |
+          /cli/Scaffolder/bin/Release/net10.0/scaffold commands --json > commands.json
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Regenerate commands.ts
+        working-directory: docs
+        run: |
+          npm ci
+          npm run gen:commands
+
+      - name: Open PR if changed
+        working-directory: docs
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b sync/commands-$(date +%Y%m%d)
+          git add src/data/commands.ts
+          git commit -m "chore: sync commands from CLI"
+          git push origin HEAD

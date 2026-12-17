@@ -38,15 +38,31 @@ export default function Roadmap() {
         <li>Sécurité : exécution des processus sans shell, configuration chiffrée, vérification SHA-256 des mises à jour</li>
       </ul>
 
-      <h2>Prochaine version (v2.5.0)</h2>
+      <h2>Terminé <span className="done-badge">v2.6.0</span></h2>
       <ul>
-        <li>Extension VS Code publiée sur le marketplace</li>
-        <li>Amélioration de l'auto-complétion avec suggestions contextuelles</li>
-        <li>Mode collaboratif avec partage de templates entre équipes</li>
-        <li>Interface graphique desktop avec Tauri</li>
-        <li>Plus de fournisseurs IA : Llama 3 local</li>
-        <li>Analyseur de code avec suggestions d'architecture</li>
-        <li>Génération de documentation automatique pour les API</li>
+        <li>Extension VS Code : commande <code>vscode publish</code> (empaquetage .vsix + publication marketplace)</li>
+        <li>Auto-complétion avec suggestions contextuelles (<code>completion --contextual</code>)</li>
+        <li>Mode collaboratif : <code>registry share</code> / <code>registry sync</code> (partage de templates entre équipes)</li>
+        <li>Interface graphique desktop Tauri (dossier <code>desktop/</code> + commande <code>desktop</code>)</li>
+        <li>Nouveaux fournisseurs IA : Llama 3 / Ollama (local)</li>
+        <li>Analyseur d'architecture : <code>project architecture</code></li>
+        <li>Génération de documentation : <code>docs api|openapi|readme|wiki</code></li>
+        <li>Assistant IA contextualisé par le code existant (<code>AIService.AnalyzeExistingProject</code>)</li>
+        <li>Documentation technique complète (OpenAPI, README, wiki)</li>
+        <li>Détection des templates obsolètes : <code>template outdated</code></li>
+        <li>Plugins multi-langages : <code>plugin create --language python|node|dotnet|shell</code></li>
+        <li>Architecture microservices : commande <code>microservices</code></li>
+        <li>Mise a jour automatique a distance (auto-update en arriere-plan, appliquee au prochain lancement)</li>
+      </ul>
+
+      <h2>Prochaine version (v2.7.0)</h2>
+      <ul>
+        <li>Publication effective du binaire desktop Tauri (Windows, macOS, Linux)</li>
+        <li>Auto-update : notification OS + rollback si binaire corrompu</li>
+        <li>Sync automatique docs ↔ CLI via GitHub Actions (gen:commands)</li>
+        <li>Tests d'intégration des nouvelles commandes</li>
+        <li>vscode publish : support offline + vérification vsce pré-installé</li>
+        <li>Validation win-arm64 sur runner ARM réel</li>
       </ul>
 
       <h2>Idées à long terme</h2>

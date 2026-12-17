@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { ExternalLink, Sun, Moon, Menu, X } from 'lucide-react'
+import Search from './Search'
 
 const navLinks = [
   { to: '/', label: 'Accueil' },
@@ -36,6 +37,8 @@ export default function Nav() {
             ))}
           </ul>
 
+          <Search />
+          <span className="version-badge">v2.6.0</span>
           <div className="nav-actions">
             <a href="https://github.com/akaletekoffilevis/Scaffolder-CLI" target="_blank" rel="noopener noreferrer" className="nav-icon" title="GitHub">
               <ExternalLink size={20} />
