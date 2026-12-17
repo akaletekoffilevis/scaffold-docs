@@ -6,9 +6,8 @@ import Search from './Search'
 
 const navLinks = [
   { to: '/', label: 'Accueil' },
-  { to: '/docs', label: 'Documentation' },
+  { to: '/docs', label: 'Docs' },
   { to: '/docs/commands', label: 'Commandes' },
-  { to: '/docs/templates', label: 'Templates' },
   { to: '/changelog', label: 'Changelog' },
   { to: '/roadmap', label: 'Roadmap' },
 ]
@@ -25,29 +24,30 @@ export default function Nav() {
       <nav className="top-nav">
         <div className="nav-inner">
           <Link to="/" className="nav-logo" onClick={close}>
-            <img src="/logo-minimal.svg" alt="" width="28" height="28" />
+            <img src="/logo-minimal.svg" alt="" width="20" height="20" />
             <span>Scaffolder</span>
           </Link>
 
           <ul className="nav-links">
             {navLinks.map(l => (
               <li key={l.to}>
-                <Link to={l.to} className={loc.pathname === l.to ? 'active' : ''}>{l.label}</Link>
+                <Link to={l.to} className={loc.pathname === l.to || loc.pathname.startsWith(l.to + '/') ? 'active' : ''}>{l.label}</Link>
               </li>
             ))}
           </ul>
 
           <Search />
           <span className="version-badge">v2.6.0</span>
+
           <div className="nav-actions">
             <a href="https://github.com/akaletekoffilevis/Scaffolder-CLI" target="_blank" rel="noopener noreferrer" className="nav-icon" title="GitHub">
-              <ExternalLink size={20} />
+              <ExternalLink size={16} />
             </a>
             <button className="theme-toggle" onClick={toggle} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>
-              {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
             <button className="hamburger" onClick={() => setOpen(!open)} aria-label="Menu">
-              {open ? <X size={20} /> : <Menu size={20} />}
+              {open ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -61,6 +61,8 @@ export default function Nav() {
               <Link to={l.to} className={loc.pathname === l.to ? 'active' : ''} onClick={close}>{l.label}</Link>
             </li>
           ))}
+          <li><Link to="/docs/installation" onClick={close}>Installation</Link></li>
+          <li><Link to="/docs/templates" onClick={close}>Templates</Link></li>
         </ul>
         <span className="close-hint">Clique sur l'overlay ou appuie sur Échap pour fermer</span>
       </div>

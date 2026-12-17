@@ -5,32 +5,6 @@ import Footer from './Footer'
 import Sidebar from './Sidebar'
 import ScrollToTop from './ScrollToTop'
 
-function useCodeCopy() {
-  useEffect(() => {
-    const attach = () => {
-      document.querySelectorAll('pre').forEach(pre => {
-        if (pre.querySelector('.code-copy')) return
-        const btn = document.createElement('button')
-        btn.className = 'code-copy'
-        btn.textContent = 'Copier'
-        btn.addEventListener('click', () => {
-          const code = pre.querySelector('code')?.textContent || pre.textContent || ''
-          navigator.clipboard.writeText(code).then(() => {
-            btn.textContent = 'Copié ✓'
-            setTimeout(() => { btn.textContent = 'Copier' }, 1500)
-          })
-        })
-        pre.classList.add('code-block')
-        pre.appendChild(btn)
-      })
-    }
-    attach()
-    const obs = new MutationObserver(attach)
-    obs.observe(document.body, { childList: true, subtree: true })
-    return () => obs.disconnect()
-  }, [])
-}
-
 function ScrollProgress() {
   const [width, setWidth] = useState(0)
   useEffect(() => {
@@ -43,6 +17,32 @@ function ScrollProgress() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
   return <div className="scroll-progress" style={{ width: `${width}%` }} />
+}
+
+function useCodeCopy() {
+  useEffect(() => {
+    const attach = () => {
+      document.querySelectorAll('pre').forEach(pre => {
+        if (pre.querySelector('.code-copy')) return
+        const btn = document.createElement('button')
+        btn.className = 'code-copy'
+        btn.textContent = 'Copier'
+        btn.addEventListener('click', () => {
+          const code = pre.querySelector('code')?.textContent || pre.textContent || ''
+          navigator.clipboard.writeText(code).then(() => {
+            btn.textContent = 'Copié'
+            setTimeout(() => { btn.textContent = 'Copier' }, 1500)
+          })
+        })
+        pre.classList.add('code-block')
+        pre.appendChild(btn)
+      })
+    }
+    attach()
+    const obs = new MutationObserver(attach)
+    obs.observe(document.body, { childList: true, subtree: true })
+    return () => obs.disconnect()
+  }, [])
 }
 
 function useEscape(handler: () => void) {
@@ -72,7 +72,6 @@ export function DocsLayout() {
   useCodeCopy()
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const loc = useLocation()
-
   const closeSidebar = useCallback(() => setSidebarOpen(false), [])
   useEscape(closeSidebar)
 
@@ -91,7 +90,7 @@ export function DocsLayout() {
       <Nav />
       <div className="docs-layout">
         <button className="sidebar-toggle" onClick={() => setSidebarOpen(true)} aria-label="Ouvrir la navigation">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
           <span>Navigation</span>
         </button>
 
