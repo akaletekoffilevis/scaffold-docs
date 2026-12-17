@@ -11,7 +11,7 @@ const sections = [
     { to: '/docs/getting-started', label: 'Démarrage rapide', icon: Rocket },
   ]},
   { label: 'Commandes', icon: Terminal, links: [
-    { to: '/docs/commands', label: 'Référence complète', icon: Terminal },
+    { to: '/docs/commands', label: 'Référence complète (107)', icon: Terminal },
   ]},
   { label: 'Guides', icon: LayoutGrid, links: [
     { to: '/docs/templates', label: 'Templates', icon: LayoutGrid },
@@ -19,10 +19,13 @@ const sections = [
     { to: '/docs/docker', label: 'Docker', icon: Container },
     { to: '/docs/workspace', label: 'Workspace', icon: FolderTree },
     { to: '/docs/registry', label: 'Registry', icon: Package },
+    { to: '/docs/publishing', label: 'Publication', icon: Package },
+    { to: '/docs/distribution', label: 'Distribution', icon: Package },
   ]},
   { label: 'Écosystème', icon: Sparkles, links: [
     { to: '/docs/ai', label: 'Intelligence Artificielle', icon: Brain },
     { to: '/docs/plugins', label: 'Plugins', icon: Plug },
+    { to: '/docs/microservices', label: 'Microservices', icon: LayoutGrid },
   ]},
   { label: 'Aide', icon: HelpCircle, links: [
     { to: '/docs/faq', label: 'FAQ', icon: HelpCircle },
