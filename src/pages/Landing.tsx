@@ -2,16 +2,16 @@ import { Link } from 'react-router-dom'
 import { Terminal, Zap, Shield, Globe, Cpu, Layers, ArrowRight, Download, ExternalLink } from 'lucide-react'
 
 const features = [
-  { icon: Terminal, title: '47 commandes', desc: 'Tout le cycle de vie : new, build, test, deploy, docker, ci, ai…' },
+  { icon: Terminal, title: '107 commandes', desc: 'Tout le cycle de vie : new, build, test, deploy, docker, ci, ai…' },
   { icon: Layers, title: '15 écosystèmes', desc: '.NET, Node, Rust, Go, Python, Flutter, Laravel, Rails, et plus' },
   { icon: Zap, title: 'AOT natif', desc: 'Binaire unique ~17 MB, aucun runtime requis' },
   { icon: Shield, title: 'Sécurisé', desc: 'Config chiffrée AES-GCM, vérification SHA-256, anti-injection' },
   { icon: Cpu, title: 'IA intégrée', desc: 'OpenAI, Claude, Gemini, Grok, Mistral, DeepSeek, Llama' },
-  { icon: Globe, title: 'Multi-plateforme', desc: 'Linux, macOS, Windows — 7 architectures' },
+  { icon: Globe, title: 'Multi-plateforme', desc: 'Linux, macOS, Windows - 8 architectures' },
 ]
 
 const stats = [
-  { value: '47', label: 'commandes' },
+  { value: '107', label: 'commandes' },
   { value: '33', label: 'templates' },
   { value: '15', label: 'écosystèmes' },
   { value: '17 MB', label: 'binaire AOT' },
@@ -47,7 +47,7 @@ export default function Landing() {
           </h1>
           <p className="lead">
             Scaffolder est le CLI universel qui génère des projets prêts à coder dans
-            15 écosystèmes. 47 commandes, interface terminal et web incluses, mise à jour automatique.
+            15 écosystèmes. 107 commandes, interface terminal et web incluses, mise à jour automatique.
           </p>
           <div className="hero-actions">
             <Link to="/docs/getting-started" className="btn btn-primary">

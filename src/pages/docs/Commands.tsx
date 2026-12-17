@@ -23,7 +23,7 @@ export default function Commands() {
   return (
     <div className="page-content">
       <h1>Référence des commandes</h1>
-      <p>Les 40+ commandes de Scaffolder sont organisées en 9 catégories. Utilisez la recherche pour trouver rapidement une commande.</p>
+      <p>Les 107 commandes de Scaffolder sont organisées par catégorie et auto-générées depuis le CLI. Utilisez la recherche pour trouver rapidement une commande.</p>
 
       <div className="search-box">
         <input
