@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import ContactForm from '../../components/ContactForm'
-import { Download, Rocket, Zap, Package, Globe, Container, FolderTree, BookOpen, Brain, Plug, HelpCircle } from 'lucide-react'
+import { Download, Rocket, Zap, Package, Globe, Container, FolderTree, BookOpen, Brain, Plug, HelpCircle, Upload } from 'lucide-react'
 
 export default function DocsIndex() {
   const sections = [
@@ -14,6 +14,7 @@ export default function DocsIndex() {
     { to: '/docs/registry', title: 'Registry', desc: 'Templates communautaires, personnels et d\'équipe', icon: BookOpen },
     { to: '/docs/ai', title: 'Intelligence Artificielle', desc: 'OpenAI, Claude, Gemini, Grok, Mistral, DeepSeek, Llama', icon: Brain },
     { to: '/docs/plugins', title: 'Plugins', desc: 'Étendez Scaffolder avec des plugins multi-langages', icon: Plug },
+    { to: '/docs/publishing', title: 'Publication', desc: 'Marketplace VS Code, registry, store et équipe', icon: Upload },
     { to: '/docs/faq', title: 'FAQ', desc: 'Réponses aux questions fréquentes', icon: HelpCircle },
   ]
 
