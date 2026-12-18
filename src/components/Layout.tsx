@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect } from 'react'
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import Nav from './Nav'
 import Footer from './Footer'
@@ -45,14 +45,6 @@ function useCodeCopy() {
   }, [])
 }
 
-function useEscape(handler: () => void) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') handler() }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [handler])
-}
-
 export default function Layout() {
   useCodeCopy()
   return (
@@ -70,11 +62,8 @@ export default function Layout() {
 
 export function DocsLayout() {
   useCodeCopy()
-  const [sidebarOpen, setSidebarOpen] = useState(false)
-  const loc = useLocation()
-  const closeSidebar = useCallback(() => setSidebarOpen(false), [])
-  useEscape(closeSidebar)
 
+  const loc = useLocation()
   const segments = loc.pathname.split('/').filter(Boolean)
   const breadcrumbs: { label: string; to: string }[] = []
   let acc = ''
@@ -89,15 +78,7 @@ export function DocsLayout() {
       <ScrollProgress />
       <Nav />
       <div className="docs-layout">
-        <button className="sidebar-toggle" onClick={() => setSidebarOpen(true)} aria-label="Ouvrir la navigation">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-          <span>Navigation</span>
-        </button>
-
-        {sidebarOpen && <div className="mobile-overlay" onClick={closeSidebar} />}
-        <div className={`sidebar-wrapper${sidebarOpen ? ' open' : ''}`}>
-          <Sidebar onClose={closeSidebar} />
-        </div>
+        <Sidebar />
 
         <main className="docs-content">
           <nav className="breadcrumbs">
