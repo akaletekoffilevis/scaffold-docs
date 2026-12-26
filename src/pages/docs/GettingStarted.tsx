@@ -34,6 +34,7 @@ scaffold add --list   # liste les types disponibles</code></pre>
       <ul>
         <li><code>scaffold tui</code> — interface terminal plein écran (thème clair/sombre, menu F1–F9).</li>
         <li><code>scaffold ui</code> — interface web locale (tableau de bord, génération, configuration, IA).</li>
+        <li><code>scaffold doc</code> — documentation locale (HTML/CSS/JS) dans le navigateur.</li>
         <li><code>scaffold desktop</code> — interface graphique desktop (Tauri).</li>
       </ul>
 
