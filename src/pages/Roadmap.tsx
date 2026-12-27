@@ -57,14 +57,17 @@ export default function Roadmap() {
 
       <h2>Prochaine version (v2.7.0)</h2>
       <ul>
-        <li>Publication effective du binaire desktop Tauri (Windows, macOS, Linux)</li>
-        <li>Auto-update : notification OS + rollback si binaire corrompu</li>
-        <li>Sync automatique docs ↔ CLI via GitHub Actions (gen:commands)</li>
-        <li>Tests d'intégration des nouvelles commandes ✅ (60 tests passent)</li>
-        <li>vscode publish : support offline + vérification vsce pré-installé</li>
-        <li>Validation win-arm64 sur runner ARM réel</li>
-        <li>Documentation locale embarquée (<code>scaffold doc</code>) ✅</li>
-        <li>Fix crash TUI (focus.log) ✅</li>
+        <li>✅ Documentation locale embarquée (<code>scaffold doc</code>) — HTML/CSS/JS consultable hors ligne</li>
+        <li>✅ Fix crash TUI (focus.log) — le TUI fonctionne sur Windows</li>
+        <li>✅ Tests d'intégration (60 tests passent)</li>
+        <li>✅ Templates enrichis (webapi avec Controllers/Services/Models/DTOs)</li>
+        <li>✅ Notification OS pour l'auto-update (Windows/macOS/Linux)</li>
+        <li>✅ Fallback offline pour <code>vscode publish</code></li>
+        <li>⬜ Publication effective du binaire desktop Tauri (Windows, macOS, Linux)</li>
+        <li>⬜ Auto-update : rollback complet si binaire corrompu</li>
+        <li>⬜ Sync automatique docs ↔ CLI via GitHub Actions (gen:commands)</li>
+        <li>⬜ Validation win-arm64 sur runner ARM réel</li>
+        <li>⬜ Publication de l'extension VS Code sur le marketplace</li>
       </ul>
 
       <h2>Idées à long terme</h2>
