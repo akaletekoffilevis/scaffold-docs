@@ -31,6 +31,15 @@ scaffold new webapi+react --name full-app   # composition</code></pre>
         </tbody>
       </table>
 
+      <h2>Templates enrichis (v2.6.0)</h2>
+      <p>Les templates génèrent maintenant des projets complets avec structure, tests et Docker :</p>
+      <ul>
+        <li><strong>webapi (.NET)</strong> — Controllers, Services, Models, DTOs, tests xunit, Dockerfile, .gitignore, solution .sln.</li>
+        <li><strong>Python</strong> — FastAPI (avec CORS, health check, tests pytest), Django, CLI (argparse), Package (pyproject.toml).</li>
+        <li><strong>Go</strong> — API (gorilla/mux, Dockerfile), CLI (flag parsing).</li>
+        <li><strong>Rust</strong> — main.rs enrichi, Dockerfile, README, .gitignore.</li>
+      </ul>
+
       <h2>Templates personnalisés</h2>
       <pre><code>{`scaffold template from-dir ./mon-projet --name mon-template
 scaffold template publish --name mon-template
