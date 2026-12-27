@@ -60,9 +60,11 @@ export default function Roadmap() {
         <li>Publication effective du binaire desktop Tauri (Windows, macOS, Linux)</li>
         <li>Auto-update : notification OS + rollback si binaire corrompu</li>
         <li>Sync automatique docs ↔ CLI via GitHub Actions (gen:commands)</li>
-        <li>Tests d'intégration des nouvelles commandes</li>
+        <li>Tests d'intégration des nouvelles commandes ✅ (60 tests passent)</li>
         <li>vscode publish : support offline + vérification vsce pré-installé</li>
         <li>Validation win-arm64 sur runner ARM réel</li>
+        <li>Documentation locale embarquée (<code>scaffold doc</code>) ✅</li>
+        <li>Fix crash TUI (focus.log) ✅</li>
       </ul>
 
       <h2>Idées à long terme</h2>
