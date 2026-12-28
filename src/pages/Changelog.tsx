@@ -4,6 +4,22 @@ export default function Changelog() {
       <h1>Changelog</h1>
 
       <article>
+        <h2>v2.7.0 <span style={{ fontSize: '0.6em', fontWeight: 400, color: 'var(--text-3)' }}>(en cours)</span></h2>
+        <p><em>En développement</em></p>
+        <p>Migration de l'interface terminal vers OpenTUI, binaire TUI autonome embarqué, automatisation complète de la distribution.</p>
+        <ul>
+          <li>Interface terminal réécrite avec OpenTUI (plus de Terminal.Gui) — interface plus fluide et maintenable</li>
+          <li>Binaire TUI autonome compilé avec Bun, intégré au binaire .NET AOT — aucun runtime externe requis par l'utilisateur final</li>
+          <li>Support complet des 8 RID (Linux glibc/musl, ARM64, macOS Intel/Apple Silicon, Windows x64/x86/ARM64)</li>
+          <li><code>scaffold doc</code> et mise à jour automatique conservés</li>
+          <li>Pipeline de release unifié : chaque tag <code>vX.Y.Z</code> compile, publie et régénère automatiquement tous les manifests (npm, Homebrew, Scoop, Chocolatey, Snap, Flatpak, Docker, apt, winget) avec les vrais SHA-256</li>
+          <li>Suppression des versions et empreintes codées en dur dans les manifests</li>
+          <li>Installation npm via trusted publisher OIDC (provenance)</li>
+          <li>Homebrew tap et Scoop bucket officiels avec SHA-256 vérifiés</li>
+        </ul>
+      </article>
+
+      <article>
         <h2>v2.6.0</h2>
         <p><em>18 décembre 2026</em></p>
         <p>Auto-update à distance, architecture microservices, génération de documentation, analyseur d'architecture, plugins multi-langages, templates d'équipe, assistant IA contextualisé, desktop Tauri, sync docs ↔ CLI.</p>
@@ -134,7 +150,7 @@ export default function Changelog() {
           <li>7 plateformes supportées (linux-x64, linux-musl-x64, linux-arm64, osx-x64, osx-arm64, win-x64, win-x86)</li>
           <li>CI GitHub Actions avec build automatique sur tag v*</li>
           <li>Site de documentation complet avec 18 pages</li>
-          <li>Homebrew tap (communauté)</li>
+          <li>Homebrew tap et Scoop bucket officiels (SHA-256 vérifiés)</li>
           <li>.NET 10 avec System.CommandLine 2.0.8, zéro warning</li>
         </ul>
       </article>
